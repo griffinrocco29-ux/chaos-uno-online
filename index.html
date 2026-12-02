@@ -57,6 +57,9 @@ footer{text-align:center;color:#65758e;font-size:10px;margin-top:20px}
 </div></section><footer>UNO: CHAOS MODE · Built for the chaos</footer></main>
 <div class="overlay" id="overlay"><div class="modal" id="modal"></div></div><div class="toast" id="toast"></div><div class="confetti" id="confetti"></div>
 <script>
+(()=>{
+'use strict';
+
 function getEl(id){ return document.getElementById(id); }
 function getCardColors(){ return ['red','blue','green','yellow']; }
 var gameState=null, soundOn=true, audioCtx=null, hasDrawn=false, mustCallUno=false, pendingWild=null;
@@ -100,55 +103,19 @@ legal.sort((a,b)=>{let score=c=>({'+4':9,'+2':7,'wild':6,'skip':5,'reverse':4}[c
 function win(pi){sound('win');if(pi===0){setStatus('YOU WIN. ABSOLUTE CHAOS.');confetti();}else setStatus(`${gameState.players[pi].name} wins this round!`);getEl('modal').innerHTML=`<div style="font-size:38px;margin-bottom:8px">${pi===0?'🏆':'💥'}</div><h2>${pi===0?'YOU DOMINATED':'GAME OVER'}</h2><p>${gameState.players[pi].name} emptied their hand and took the win.</p><button class="primary" id="again">RUN IT BACK ⚡</button><button class="secondary" id="menu" style="margin-left:8px">MAIN MENU</button>`;getEl('overlay').style.display='flex';getEl('again').onclick=()=>{getEl('overlay').style.display='none';startGame()};getEl('menu').onclick=()=>{getEl('overlay').style.display='none';getEl('game').style.display='none';getEl('setup').style.display='block'}}
 function confetti(){let box=getEl('confetti');box.innerHTML='';for(let i=0;i<90;i++){let e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=['#ff405e','#3987ff','#24d69a','#ffd447'][i%4];e.style.animationDelay=Math.random()*.7+'s';e.style.transform=`rotate(${Math.random()*360}deg)`;box.append(e)}setTimeout(()=>box.innerHTML='',3200)}
 function startGame(){
- try {
-  sound('tap');
-  startGameCore();
- } catch(error) {
+ try { sound('tap'); startGameCore(); }
+ catch(error) {
   console.error('UNO start failed:',error);
   const setup=getEl('setup'), game=getEl('game');
-  if(setup)setup.style.display='block';
-  if(game)game.style.display='none';
-  const status=getEl('status');
-  if(status)status.textContent='Startup error: '+(error?.message||String(error));
-  alert('UNO could not start: '+(error?.message||String(error)));
+  if(setup) setup.style.display='block';
+  if(game) game.style.display='none';
+  let box=getEl('startError');
+  if(!box && setup){ box=document.createElement('p'); box.id='startError'; box.style.cssText='margin:14px 0 0;padding:12px;border:1px solid #ff526c;border-radius:9px;background:#3a1420;color:#ffdce2;font:600 12px/1.5 Inter,system-ui,sans-serif;overflow-wrap:anywhere'; setup.appendChild(box); }
+  if(box) box.textContent='STARTUP ERROR: '+(error && error.stack ? error.stack : String(error));
  }
 }
-window.startGame=startGame;getEl('drawBtn').onclick=drawTurn;getEl('passBtn').onclick=()=>{if(hasDrawn){setStatus('You passed after drawing.');nextPlayer()}};getEl('unoBtn').onclick=()=>{if(gameState&&gameState.players[0].hand.length===1){mustCallUno=true;sound('uno');toast('UNO! LET EVERYONE KNOW!');setStatus('UNO CALLED. Now finish the job.')}};getEl('newGameTop').onclick=()=>{if(gameState&&!gameState.over&&!confirm('Start a new game?'))return; getEl('overlay').style.display='none';getEl('game').style.display='none';getEl('setup').style.display='block'};getEl('soundToggle').onclick=()=>{soundOn=!soundOn;getEl('soundToggle').textContent=soundOn?'♫ SOUND ON':'♫ SOUND OFF';sound('tap')};getEl('soundFxBtn').onclick=()=>{soundOn=!soundOn;getEl('soundFxBtn').textContent='SOUND FX: '+(soundOn?'ON':'OFF');getEl('soundToggle').textContent=soundOn?'♫ SOUND ON':'♫ SOUND OFF'};getEl('howBtn').onclick=()=>{getEl('modal').innerHTML='<h2>HOW TO PLAY</h2><p>Match the active card by color or number. If you have no playable card, you MUST draw one. You may play that drawn card if it matches, otherwise pass. Skip, Reverse, +2, Wild and +4 work like classic UNO. When you have one card left, call UNO!</p><button class="primary" id="closeHow">GOT IT</button>';getEl('overlay').style.display='flex';getEl('closeHow').onclick=()=>getEl('overlay').style.display='none'};
-</script>
-<script>
-/* Independent startup binding: keeps the Start button working even if the main
-   script's final event-binding section has a runtime problem. */
-(function () {
-  const button = document.getElementById('startBtn');
-  const status = document.getElementById('status');
-  if (!button) return;
-  button.addEventListener('click', function (event) {
-    event.preventDefault();
-    try {
-      if (typeof startGameCore !== 'function') {
-        throw new Error('Game engine did not initialize. Reload the page and check the browser console.');
-      }
-      startGameCore();
-    } catch (error) {
-      console.error('UNO independent start handler:', error);
-      const setup = document.getElementById('setup');
-      const game = document.getElementById('game');
-      if (setup) setup.style.display = 'block';
-      if (game) game.style.display = 'none';
-      let errorBox = document.getElementById('startError');
-      if (!errorBox && setup) {
-        errorBox = document.createElement('p');
-        errorBox.id = 'startError';
-        errorBox.style.cssText = 'margin:14px 0 0;padding:12px;border:1px solid #ff526c;border-radius:9px;background:#3a1420;color:#ffdce2;font:600 12px/1.5 Inter,system-ui,sans-serif;overflow-wrap:anywhere';
-        const actions = setup.querySelector('.setupactions');
-        if (actions) actions.insertAdjacentElement('afterend', errorBox);
-        else setup.appendChild(errorBox);
-      }
-      if (errorBox) errorBox.textContent = 'STARTUP ERROR: ' + (error && error.stack ? error.stack : String(error));
-      button.textContent = 'START FAILED — ERROR SHOWN ABOVE';
-      button.style.background = '#9b2338';
-    }
-  });
-  button.title = 'Start a new UNO match';
+getEl('startBtn').addEventListener('click',startGame);
+getEl('drawBtn').onclick=drawTurn;getEl('passBtn').onclick=()=>{if(hasDrawn){setStatus('You passed after drawing.');nextPlayer()}};getEl('unoBtn').onclick=()=>{if(gameState&&gameState.players[0].hand.length===1){mustCallUno=true;sound('uno');toast('UNO! LET EVERYONE KNOW!');setStatus('UNO CALLED. Now finish the job.')}};getEl('newGameTop').onclick=()=>{if(gameState&&!gameState.over&&!confirm('Start a new game?'))return; getEl('overlay').style.display='none';getEl('game').style.display='none';getEl('setup').style.display='block'};getEl('soundToggle').onclick=()=>{soundOn=!soundOn;getEl('soundToggle').textContent=soundOn?'♫ SOUND ON':'♫ SOUND OFF';sound('tap')};getEl('soundFxBtn').onclick=()=>{soundOn=!soundOn;getEl('soundFxBtn').textContent='SOUND FX: '+(soundOn?'ON':'OFF');getEl('soundToggle').textContent=soundOn?'♫ SOUND ON':'♫ SOUND OFF'};getEl('howBtn').onclick=()=>{getEl('modal').innerHTML='<h2>HOW TO PLAY</h2><p>Match the active card by color or number. If you have no playable card, you MUST draw one. You may play that drawn card if it matches, otherwise pass. Skip, Reverse, +2, Wild and +4 work like classic UNO. When you have one card left, call UNO!</p><button class="primary" id="closeHow">GOT IT</button>';getEl('overlay').style.display='flex';getEl('closeHow').onclick=()=>getEl('overlay').style.display='none'};
+
 })();
 </script></body></html>
