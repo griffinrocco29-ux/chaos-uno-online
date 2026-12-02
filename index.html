@@ -135,8 +135,17 @@ window.startGame=startGame;$('drawBtn').onclick=drawTurn;$('passBtn').onclick=()
       const game = document.getElementById('game');
       if (setup) setup.style.display = 'block';
       if (game) game.style.display = 'none';
-      if (status) status.textContent = 'START FAILED: ' + (error && error.message ? error.message : String(error));
-      button.textContent = 'START FAILED — SEE MESSAGE ABOVE';
+      let errorBox = document.getElementById('startError');
+      if (!errorBox && setup) {
+        errorBox = document.createElement('p');
+        errorBox.id = 'startError';
+        errorBox.style.cssText = 'margin:14px 0 0;padding:12px;border:1px solid #ff526c;border-radius:9px;background:#3a1420;color:#ffdce2;font:600 12px/1.5 Inter,system-ui,sans-serif;overflow-wrap:anywhere';
+        const actions = setup.querySelector('.setupactions');
+        if (actions) actions.insertAdjacentElement('afterend', errorBox);
+        else setup.appendChild(errorBox);
+      }
+      if (errorBox) errorBox.textContent = 'STARTUP ERROR: ' + (error && error.stack ? error.stack : String(error));
+      button.textContent = 'START FAILED — ERROR SHOWN ABOVE';
       button.style.background = '#9b2338';
     }
   });
