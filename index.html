@@ -140,6 +140,19 @@ footer{text-align:center;color:#65758e;font-size:10px;margin-top:20px}
 @keyframes lavaFlow{to{background-position:40px 0}}
 @keyframes toxicDrift{to{background-position:22px 24px,29px 31px}}
 @media(max-width:620px){.profile-avatar{width:40px;height:40px}.avatar-picker{grid-template-columns:1fr 64px}}
+>
+/* Final feel pass: straight card travel, slower action typography, custom illustrated avatars */
+.avatar-creator{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:16px;align-items:end;margin:12px 0 4px}
+.avatar-controls{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.avatar-preview{height:104px!important;width:104px;border-radius:22px!important;padding:5px;background:#0a1222}
+.avatar-preview svg,.profile-avatar svg{width:100%;height:100%;display:block}
+.profile-avatar{overflow:hidden;padding:3px}
+.avatar-picker{display:none}
+.action-banner{animation:actionSweepSlow 2.45s cubic-bezier(.16,.68,.22,1) both}
+@keyframes actionSweepSlow{0%{left:-125%;opacity:0;filter:blur(7px)}12%{opacity:1;filter:blur(0)}78%{opacity:1}100%{left:125%;opacity:0;filter:blur(3px)}}
+.flying-card{will-change:transform}
+@media(max-width:620px){.avatar-creator{grid-template-columns:minmax(0,1fr) 82px;gap:10px}.avatar-preview{height:82px!important;width:82px}.avatar-controls{gap:0 8px}}
+@media(prefers-reduced-motion:reduce){.action-banner{animation-duration:.01ms!important}}
 </style></head>
 <body>
 <header><div class="logo">UNO <span>CHAOS</span></div><div class="topright"><span class="pill">ARCADE EDITION</span><button class="ghost soundbtn" id="soundToggle">♫ SOUND ON</button><button class="ghost soundbtn" id="newGameTop">↻ NEW GAME</button></div></header>
@@ -171,7 +184,7 @@ var gameProfile={rating:0,packs:0,owned:['classic'],equipped:'classic',avatar:{s
 try{var savedProfile=JSON.parse(localStorage.getItem('unoChaosProfile')||'null');if(savedProfile&&typeof savedProfile==='object'){gameProfile=Object.assign(gameProfile,savedProfile);if(!Array.isArray(gameProfile.owned))gameProfile.owned=['classic'];if(!gameProfile.owned.includes('classic'))gameProfile.owned.unshift('classic');}}catch(e){}
 function saveProfile(){try{localStorage.setItem('unoChaosProfile',JSON.stringify(gameProfile))}catch(e){}}
 function avatarHTML(a){a=a&&typeof a==='object'?a:{style:'ace',skin:'#f4c7a1',hair:'#171d2d',bg:'#397bff'};var skin=['#f4c7a1','#d99a72','#9b6249','#f0d6c0','#8bd8d0','#a9a6ff'].includes(a.skin)?a.skin:'#f4c7a1',hair=['#171d2d','#e6b84e','#e34d69','#4da9ff','#8b62d9','#e8edf7'].includes(a.hair)?a.hair:'#171d2d',bg=['#397bff','#ff4e70','#19b98b','#9b5de5','#d89b25','#222d43'].includes(a.bg)?a.bg:'#397bff',style=['ace','cyber','hood','alien'].includes(a.style)?a.style:'ace';var head=style==='alien'?'<ellipse cx="32" cy="29" rx="19" ry="22" fill="'+skin+'"/><ellipse cx="24" cy="29" rx="5" ry="8" fill="#17233a"/><ellipse cx="40" cy="29" rx="5" ry="8" fill="#17233a"/>':'<path d="M13 65c1-17 10-24 19-24s18 7 19 24" fill="'+hair+'"/><ellipse cx="32" cy="29" rx="17" ry="20" fill="'+skin+'"/>';var top=style==='hood'?'<path d="M8 64Q7 4 32 5q25-1 24 59l-9-5-2-24Q32 15 19 35l-2 24z" fill="'+hair+'" stroke="#d8e4ff" stroke-width="2"/>':style==='cyber'?'<path d="M15 27Q14 7 32 8q18-1 17 19l-7-6H21z" fill="'+hair+'"/><path d="M15 28h34v8H15z" fill="#17233a" stroke="#8ffaff" stroke-width="2"/>':'<path d="M15 27Q13 7 32 8q18-1 17 19l-8-7H22z" fill="'+hair+'"/>';var eyes=style==='cyber'?'<path d="M20 29h24" stroke="#8ffaff" stroke-width="4" stroke-linecap="round"/>':'<path d="M23 30h2m14 0h2" stroke="#17233a" stroke-width="3" stroke-linecap="round"/>';var mouth='<path d="M27 38q5 4 10 0" fill="none" stroke="#713e42" stroke-width="2" stroke-linecap="round"/>';return '<svg viewBox="0 0 64 64" role="img" aria-label="Custom player avatar"><defs><linearGradient id="avbg" x2="1" y2="1"><stop stop-color="'+bg+'"/><stop offset="1" stop-color="#111a30"/></linearGradient></defs><circle cx="32" cy="32" r="31" fill="url(#avbg)"/><circle cx="32" cy="32" r="29" fill="none" stroke="#ffffff88" stroke-width="1.5"/>'+head+top+eyes+mouth+(style==='hood'?'<path d="M17 47q15 9 30 0" fill="none" stroke="#d8e4ff" stroke-width="3"/>':'')+'</svg>'}
-function refreshAvatarUI(){var a=gameProfile.avatar&&typeof gameProfile.avatar==='object'?gameProfile.avatar:{style:'ace',skin:'#f4c7a1',hair:'#171d2d',bg:'#397bff'},p=getEl('profileAvatar'),v=getEl('avatarPreview');['style','skin','hair','bg'].forEach(k=>{var el=getEl('avatar'+k.charAt(0).toUpperCase()+k.slice(1));if(el)el.value=a[k]||({style:'ace',skin:'#f4c7a1',hair:'#171d2d',bg:'#397bff'}[k])});if(p)p.innerHTML=avatarHTML(a);if(v)v.innerHTML=avatarHTML(a)}
+function refreshAvatarUI(){var a=gameProfile.avatar&&typeof gameProfile.avatar==='object'?gameProfile.avatar:{style:'ace',skin:'#f4c7a1',hair:'#171d2d',bg:'#397bff'},p=getEl('profileAvatar'),v=getEl('avatarPreview');gameProfile.avatar=a;['style','skin','hair','bg'].forEach(k=>{var el=getEl('avatar'+k.charAt(0).toUpperCase()+k.slice(1));if(el)el.value=a[k]||({style:'ace',skin:'#f4c7a1',hair:'#171d2d',bg:'#397bff'}[k])});if(p)p.innerHTML=avatarHTML(a);if(v)v.innerHTML=avatarHTML(a)}
 function currentRank(){return RANKS.slice().reverse().find(r=>gameProfile.rating>=r.min)||RANKS[0]}
 function rankSvg(rank){var colors={BRONZE:['#d98b52','#704024'],SILVER:['#e7efff','#657b9b'],GOLD:['#fff0a0','#b77a16'],PLATINUM:['#a8fff0','#337e88'],DIAMOND:['#a8c8ff','#4d5fdb'],'CHAOS LEGEND':['#ff8a9e','#a21c65']}[rank.name];var shape=rank.icon==='crown'?'<path d="M13 29 8 13l10 7 7-12 7 12 10-7-5 16z"/><path d="M14 34h22"/>':rank.icon==='diamond'?'<path d="M25 5 43 20 25 43 7 20z"/><path d="m7 20 36 0M18 20l7 23 7-23"/>':rank.icon==='gem'?'<path d="M10 15 17 7h16l7 8-15 27z"/><path d="M10 15h30M17 7l8 35 8-35"/>':rank.icon==='flame'?'<path d="M26 5c3 9-6 11-2 18 2-5 8-7 8-13 10 9 12 18 7 26-7 12-27 8-30-4-2-8 4-16 10-21-1 8 2 10 4 12 4-5 1-11 3-18z"/>':rank.icon==='star'?'<path d="m25 5 6 13 14 2-10 10 2 14-12-7-12 7 2-14L5 20l14-2z"/>':'<path d="M25 5 42 13v13c0 10-7 16-17 20C15 42 8 36 8 26V13z"/><path d="m16 25 6 6 12-13"/>';return '<svg viewBox="0 0 50 50" width="48" height="48" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+colors[0]+'"/><stop offset="1" stop-color="'+colors[1]+'"/></linearGradient></defs><circle cx="25" cy="25" r="23" fill="#101a2c" stroke="url(#rg)" stroke-width="2"/><g fill="url(#rg)" stroke="#fff9" stroke-width="1.2" stroke-linejoin="round">'+shape+'</g></svg>'}
 function refreshProfile(){refreshAvatarUI();var r=currentRank(),next=RANKS[RANKS.indexOf(r)+1];getEl('rankIcon').innerHTML=rankSvg(r);getEl('rankName').textContent=r.name;getEl('rankMeta').textContent=gameProfile.rating+' RATING · '+(next?(next.min-gameProfile.rating)+' TO NEXT RANK':'MAX RANK REACHED');getEl('ratingValue').textContent=gameProfile.rating;getEl('packValue').textContent=gameProfile.packs;getEl('rankFill').style.width=next?Math.max(0,Math.min(100,(gameProfile.rating-r.min)/(next.min-r.min)*100))+'%':'100%'}
@@ -245,17 +258,3 @@ getEl('inventoryBtn').onclick=showInventory;refreshProfile();getEl('drawBtn').on
 
 })();
 </script></body></html>
-<style>
-/* Final feel pass: straight card travel, slower action typography, custom illustrated avatars */
-.avatar-creator{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:16px;align-items:end;margin:12px 0 4px}
-.avatar-controls{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
-.avatar-preview{height:104px!important;width:104px;border-radius:22px!important;padding:5px;background:#0a1222}
-.avatar-preview svg,.profile-avatar svg{width:100%;height:100%;display:block}
-.profile-avatar{overflow:hidden;padding:3px}
-.avatar-picker{display:none}
-.action-banner{animation:actionSweepSlow 2.45s cubic-bezier(.16,.68,.22,1) both}
-@keyframes actionSweepSlow{0%{left:-125%;opacity:0;filter:blur(7px)}12%{opacity:1;filter:blur(0)}78%{opacity:1}100%{left:125%;opacity:0;filter:blur(3px)}}
-.flying-card{will-change:transform}
-@media(max-width:620px){.avatar-creator{grid-template-columns:minmax(0,1fr) 82px;gap:10px}.avatar-preview{height:82px!important;width:82px}.avatar-controls{gap:0 8px}}
-@media(prefers-reduced-motion:reduce){.action-banner{animation-duration:.01ms!important}}
-</style>
