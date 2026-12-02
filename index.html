@@ -476,10 +476,10 @@ gameProfile.coins=Number.isFinite(Number(gameProfile.coins))?Math.max(0,Number(g
 gameProfile.stats=Object.assign({matches:0,wins:0,losses:0,totalTurns:0,bestHand:7,unoCalls:0,perfectUno:0,bestWinStreak:0,winStreak:0},gameProfile.stats||{});
 var chaosMatch={turns:0,maxHand:7,unoCalls:0,draws:0,started:0,oldRating:0,ranked:true};
 function rarityFor(id){
- const mythic=['voidwalker','dragonscale','bloodmoon','pixelstorm','celestial','storm'];
- const legendary=['gold','prism','thunder','inferno','hologram','samurai','royal'];
- const epic=['galaxy','neon','glitch','lava','aurora','toxic','plasma','matrix'];
- const rare=['carbon','ice','ocean','sunset','stealth','arctic'];
+ const mythic=['void','dragon','bloodmoon','pixelstorm','celestial','storm'];
+ const legendary=['gold','prism','voltage','inferno','hologram','samurai','royal','steampunk','emerald','royalblue'];
+ const epic=['galaxy','neon','glitch','lava','aurora','toxic','plasma','matrix','sakura','spectre'];
+ const rare=['carbon','ice','ocean','sunset','stealth','arctic','midnight','marble','candy'];
  return mythic.includes(id)?'MYTHIC':legendary.includes(id)?'LEGENDARY':epic.includes(id)?'EPIC':rare.includes(id)?'RARE':'COMMON';
 }
 function rarityClass(r){return 'rarity-'+r.toLowerCase()}
