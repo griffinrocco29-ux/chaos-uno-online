@@ -57,7 +57,7 @@ footer{text-align:center;color:#65758e;font-size:10px;margin-top:20px}
 </div></section><footer>UNO: CHAOS MODE · Built for the chaos</footer></main>
 <div class="overlay" id="overlay"><div class="modal" id="modal"></div></div><div class="toast" id="toast"></div><div class="confetti" id="confetti"></div>
 <script>
-const getEl=id=>document.getElementById(id);
+function getEl(id){ return document.getElementById(id); }
 const COLORS=['red','blue','green','yellow'],SYMBOL={red:'R',blue:'B',green:'G',yellow:'Y'};
 let state=null, soundOn=true, audioCtx=null, hasDrawn=false, mustCallUno=false, pendingWild=null;
 function sound(type='tap'){
