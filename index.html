@@ -58,7 +58,7 @@ footer{text-align:center;color:#65758e;font-size:10px;margin-top:20px}
 <div class="overlay" id="overlay"><div class="modal" id="modal"></div></div><div class="toast" id="toast"></div><div class="confetti" id="confetti"></div>
 <script>
 function getEl(id){ return document.getElementById(id); }
-const COLORS=['red','blue','green','yellow'],SYMBOL={red:'R',blue:'B',green:'G',yellow:'Y'};
+function getCardColors(){ return ['red','blue','green','yellow']; }
 let state=null, soundOn=true, audioCtx=null, hasDrawn=false, mustCallUno=false, pendingWild=null;
 function sound(type='tap'){
  if(!soundOn)return;
@@ -68,7 +68,7 @@ function sound(type='tap'){
  }catch(e){}
 }
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function makeDeck(){let d=[];for(let c of COLORS){d.push({color:c,value:'0'});for(let n=1;n<=9;n++){d.push({color:c,value:String(n)},{color:c,value:String(n)})}for(let v of ['skip','reverse','+2'])d.push({color:c,value:v},{color:c,value:v})}for(let i=0;i<4;i++)d.push({color:'wild',value:'wild'},{color:'wild',value:'+4'});return shuffle(d)}
+function makeDeck(){let d=[];for(let c of getCardColors()){d.push({color:c,value:'0'});for(let n=1;n<=9;n++){d.push({color:c,value:String(n)},{color:c,value:String(n)})}for(let v of ['skip','reverse','+2'])d.push({color:c,value:v},{color:c,value:v})}for(let i=0;i<4;i++)d.push({color:'wild',value:'wild'},{color:'wild',value:'+4'});return shuffle(d)}
 function startGameCore(){let name=getEl('playerName').value.trim()||'Player 1',n=+getEl('opponentsSelect').value;let players=[{name,hand:[],human:true,icon:'😎'}];let icons=['🤖','👾','🦊'];for(let i=0;i<n;i++)players.push({name:['CPU NOVA','CPU GLITCH','CPU ZERO'][i],hand:[],human:false,icon:icons[i]});
 let deck=makeDeck();for(let p of players)for(let i=0;i<7;i++)p.hand.push(deck.pop());let first=deck.pop();while(first.color==='wild'){deck.unshift(first);first=deck.pop()}
 state={players,deck,discard:[first],current:0,direction:1,activeColor:first.color,round:1,over:false,drawnCard:null};hasDrawn=false;mustCallUno=false;
@@ -94,7 +94,7 @@ if(c.value==='+2')draw=2;if(c.value==='+4')draw=4;
 const advance=()=>{if(draw){let target=(pi+state.direction+state.players.length)%state.players.length;for(let j=0;j<draw;j++)drawOne(state.players[target]);setStatus(`${state.players[target].name} draws ${draw}!`);sound('draw');}state.current=(pi+state.direction*(skip?2:1)+state.players.length*3)%state.players.length;hasDrawn=false;state.drawnCard=null;render();if(state.current!==0)setTimeout(cpuTurn,700)};
 if(c.color==='wild'){showColorChoice(color=>{state.activeColor=color;advance()})}else advance();
 }
-function showColorChoice(cb){getEl('modal').innerHTML='<h2>CHOOSE YOUR COLOR</h2><p>Set the next color. Make it hurt.</p><div class="colors">'+COLORS.map(c=>`<button class="colorpick ${c}" data-c="${c}" aria-label="${c}"></button>`).join('')+'</div>';getEl('overlay').style.display='flex';getEl('modal').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{getEl('overlay').style.display='none';cb(b.dataset.c)})}
+function showColorChoice(cb){getEl('modal').innerHTML='<h2>CHOOSE YOUR COLOR</h2><p>Set the next color. Make it hurt.</p><div class="colors">'+getCardColors().map(c=>`<button class="colorpick ${c}" data-c="${c}" aria-label="${c}"></button>`).join('')+'</div>';getEl('overlay').style.display='flex';getEl('modal').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{getEl('overlay').style.display='none';cb(b.dataset.c)})}
 function cpuTurn(){if(state.over||state.current===0)return;let pi=state.current,p=state.players[pi];let legal=p.hand.map((c,i)=>({c,i})).filter(x=>canPlay(x.c));if(!legal.length){drawOne(p);sound('draw');let last=p.hand[p.hand.length-1];if(!canPlay(last)){setStatus(`${p.name} had no move and drew a card.`);render();setTimeout(nextPlayer,500);return}legal.push({c:last,i:p.hand.length-1})}
 legal.sort((a,b)=>{let score=c=>({'+4':9,'+2':7,'wild':6,'skip':5,'reverse':4}[c.value]||0);return score(b.c)-score(a.c)});let chosen=legal[Math.floor(Math.random()*( getEl('difficulty').value==='chill'?legal.length:Math.max(1,Math.ceil(legal.length*.65))))];setStatus(`${p.name} played ${chosen.c.color} ${chosen.c.value.toUpperCase()}.`);playCard(pi,chosen.i)}
 function win(pi){sound('win');if(pi===0){setStatus('YOU WIN. ABSOLUTE CHAOS.');confetti();}else setStatus(`${state.players[pi].name} wins this round!`);getEl('modal').innerHTML=`<div style="font-size:38px;margin-bottom:8px">${pi===0?'🏆':'💥'}</div><h2>${pi===0?'YOU DOMINATED':'GAME OVER'}</h2><p>${state.players[pi].name} emptied their hand and took the win.</p><button class="primary" id="again">RUN IT BACK ⚡</button><button class="secondary" id="menu" style="margin-left:8px">MAIN MENU</button>`;getEl('overlay').style.display='flex';getEl('again').onclick=()=>{getEl('overlay').style.display='none';startGame()};getEl('menu').onclick=()=>{getEl('overlay').style.display='none';getEl('game').style.display='none';getEl('setup').style.display='block'}}
