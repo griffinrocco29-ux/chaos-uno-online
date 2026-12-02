@@ -281,6 +281,38 @@ footer{text-align:center;color:#65758e;font-size:10px;margin-top:20px}
 #inspectModel .inspect-front .card{transform:none!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;}
 #inspectModel .inspect-back{z-index:1!important;transform:rotateY(180deg) translateZ(9px)!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important}
 #inspectModel .inspect-side{z-index:2!important}
+
+/* CHAOS SKIN ANIMATION PASS — shared by gameplay cards and the 3D inspect face. */
+/* Galaxy: drifting starfield and a slow nebula pulse. */
+.card.skin-galaxy:after{background-image:radial-gradient(circle,#fff 0 1px,transparent 2px),radial-gradient(circle,#f3b7ff 0 1px,transparent 2px),radial-gradient(circle,#8edcff 0 1px,transparent 2px),linear-gradient(125deg,#a94fff22,#121b4a22);background-size:31px 37px,47px 53px,67px 61px,100% 100%;animation:chaosGalaxyStars 8s linear infinite}
+.card.skin-galaxy{animation:chaosNebulaPulse 4s ease-in-out infinite alternate}
+/* Prism: holographic color drift plus a moving specular highlight. */
+.card.skin-prism{background-size:220% 220%;animation:chaosPrismShift 7s ease-in-out infinite alternate}
+.card.skin-prism:after{background:linear-gradient(115deg,transparent 8%,#ffffff22 28%,#fff 42%,#ffffff22 52%,transparent 72%);background-size:260% 100%;animation:chaosPrismSweep 3.2s linear infinite}
+/* Inferno: layered ember glow and rising flame tongues. */
+.card.skin-inferno:after{background-image:radial-gradient(ellipse at 18% 100%,#fff36b99 0 5%,transparent 38%),radial-gradient(ellipse at 78% 100%,#ff5a1e99 0 8%,transparent 42%),repeating-linear-gradient(0deg,transparent 0 9px,#ffdc6b55 10px 12px,transparent 13px 20px);background-size:100% 160%,100% 145%,100% 200%;animation:chaosFlameRise 1.7s ease-in-out infinite alternate}
+/* Toxic: drifting bubbles with a radioactive pulse. */
+.card.skin-toxic:after{background-image:radial-gradient(circle,#f3ffad 0 2px,transparent 3px),radial-gradient(circle,#aaff55 0 2px,transparent 3px),radial-gradient(circle,#eaff9a99 0 1px,transparent 2px);background-size:27px 31px,39px 43px,17px 19px;animation:chaosToxicBubbles 5s linear infinite}
+.card.skin-toxic{animation:chaosToxicPulse 1.8s ease-in-out infinite alternate}
+/* Glitch: brief chromatic jumps and scanline flicker. */
+.card.skin-glitch:after{background-image:repeating-linear-gradient(0deg,transparent 0 8px,#ffffff22 9px 10px,transparent 11px 15px),linear-gradient(90deg,#ff287722,#38fff022,#9b45ff22);background-size:100% 100%,220% 100%;animation:chaosGlitchFlicker 2.8s steps(1,end) infinite}
+/* Ice: a cold moving crystal glint. */
+.card.skin-ice:after{background-image:linear-gradient(125deg,transparent 25%,#ffffffaa 42%,#bff8ff55 48%,transparent 62%),repeating-linear-gradient(125deg,transparent 0 12px,#ffffff55 13px 15px,transparent 16px 27px);background-size:230% 100%,100% 100%;animation:chaosIceShimmer 4.2s ease-in-out infinite}
+/* Hologram: shifting spectral foil and a bright diagonal sweep. */
+.card.skin-hologram{background-size:250% 250%;animation:chaosHoloShift 6s ease-in-out infinite alternate}
+.card.skin-hologram:after{background-image:linear-gradient(115deg,transparent 10%,#ffffff22 30%,#fff 46%,#ffffff55 51%,transparent 72%),repeating-linear-gradient(135deg,#ffffff12 0 2px,transparent 2px 8px);background-size:260% 100%,100% 100%;animation:chaosHoloSweep 2.5s linear infinite}
+@keyframes chaosGalaxyStars{from{background-position:0 0,0 0,0 0,0 0}to{background-position:31px -37px,-47px 53px,67px -61px,0 0}}
+@keyframes chaosNebulaPulse{from{filter:brightness(.94) saturate(1.05)}to{filter:brightness(1.2) saturate(1.35)}}
+@keyframes chaosPrismShift{from{background-position:0% 35%}to{background-position:100% 65%}}
+@keyframes chaosPrismSweep{from{background-position:260% 0}to{background-position:-260% 0}}
+@keyframes chaosFlameRise{from{background-position:0 20%,0 35%,0 0;filter:brightness(1)}to{background-position:0 0,0 0,0 -35px;filter:brightness(1.3)}}
+@keyframes chaosToxicBubbles{from{background-position:0 0,0 0,0 0}to{background-position:27px -62px,-39px -86px,17px -38px}}
+@keyframes chaosToxicPulse{from{filter:brightness(.95) drop-shadow(0 0 3px #9aff32)}to{filter:brightness(1.22) drop-shadow(0 0 10px #9aff32)}}
+@keyframes chaosGlitchFlicker{0%,88%,100%{opacity:.8;transform:translate(0)}89%{opacity:1;transform:translate(2px,-1px)}91%{opacity:.55;transform:translate(-2px,1px)}93%{opacity:1;transform:translate(1px,0)}}
+@keyframes chaosIceShimmer{from{background-position:260% 0,0 0}to{background-position:-260% 0,0 0}}
+@keyframes chaosHoloShift{from{background-position:0% 20%}to{background-position:100% 80%}}
+@keyframes chaosHoloSweep{from{background-position:260% 0,0 0}to{background-position:-260% 0,0 0}}
+@media(prefers-reduced-motion:reduce){.card.skin-galaxy,.card.skin-prism,.card.skin-inferno,.card.skin-toxic,.card.skin-glitch,.card.skin-ice,.card.skin-hologram,.card.skin-galaxy:after,.card.skin-prism:after,.card.skin-inferno:after,.card.skin-toxic:after,.card.skin-glitch:after,.card.skin-ice:after,.card.skin-hologram:after{animation:none!important}}
 </style></head>
 <body>
 <header><div class="logo">UNO <span>CHAOS</span></div><div class="topright"><span class="pill">ARCADE EDITION</span><button class="ghost soundbtn" id="soundToggle">♫ SOUND ON</button><button class="ghost soundbtn" id="newGameTop">↻ NEW GAME</button></div></header>
