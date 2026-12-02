@@ -331,6 +331,31 @@ footer{text-align:center;color:#65758e;font-size:10px;margin-top:20px}
 .card.skin-storm{background:radial-gradient(ellipse at 50% 10%,#8295bb,#263653 45%,#080e1d 90%);border-color:#9fe9ff;box-shadow:0 0 22px #5acbff88}
 .card.skin-storm:after{background:linear-gradient(115deg,transparent 40%,#d9fbff 47%,#65dfff 50%,transparent 58%);background-size:240% 100%;animation:stormStrike 2.8s steps(1,end) infinite}
 @keyframes voidOrbit{to{transform:rotate(360deg)}}@keyframes dragonScale{to{background-position:-220% 0,19px -23px}}@keyframes bloodEclipse{to{filter:brightness(1.5);background-position:0 0,100% 0}}@keyframes pixelGlitch{0%,80%,100%{transform:translate(0)}85%{transform:translate(2px,-1px)}90%{transform:translate(-2px,1px)}}@keyframes celestialDrift{to{background-position:29px -31px,0 0}}@keyframes stormStrike{0%,70%,100%{opacity:.15}72%,78%{opacity:1}75%{opacity:.4}}
+
+/* CHAOS ECONOMY + MATCH PERFORMANCE UPDATE */
+.econbar{display:flex;gap:12px;align-items:center;justify-content:flex-end;flex-wrap:wrap;margin:0 auto 16px;max-width:900px}
+.coinpill{border:1px solid #a87935;background:linear-gradient(120deg,#392a16,#171a25);color:#ffe39a;border-radius:99px;padding:9px 14px;font:900 11px Orbitron}
+.room-panel,.stats-panel,.store-panel{background:linear-gradient(145deg,#141f34,#0c1423);border:1px solid #354764;border-radius:17px;padding:18px;margin:16px auto;max-width:900px}
+.room-panel h3,.stats-panel h3,.store-panel h3{font:900 13px Orbitron;letter-spacing:1px;margin:0 0 8px}
+.room-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:12px}.room-actions input{max-width:210px}
+.room-code{font:900 24px Orbitron;letter-spacing:6px;color:#ffe18b;text-align:center;padding:12px;border:1px dashed #96713a;border-radius:12px;margin:12px 0}
+.room-note{font-size:10px;color:#9aaac1;line-height:1.5}
+.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:12px}
+.stat-tile{padding:12px;background:#0b1424;border:1px solid #2d3c56;border-radius:12px}.stat-tile b{display:block;font:900 20px Orbitron;color:#fff}.stat-tile small{font-size:9px;color:#9aabc1;letter-spacing:1px}
+.store-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-top:14px}
+.store-item{background:#0b1424;border:1px solid #34445f;border-radius:13px;padding:12px;display:flex;flex-direction:column;gap:7px;min-height:190px}
+.store-item .skinpreview{height:76px}.rarity{font:900 9px Orbitron;letter-spacing:1.2px;text-transform:uppercase}.rarity-common{color:#b7c2d4}.rarity-rare{color:#68b9ff}.rarity-epic{color:#c28aff}.rarity-legendary{color:#ffd56c}.rarity-mythic{color:#ff75bc;text-shadow:0 0 12px #ff75bc88}
+.rank-result{margin:16px 0;padding:14px;background:#0b1424;border:1px solid #3b4b68;border-radius:13px;text-align:left}
+.rank-result-top{display:flex;justify-content:space-between;gap:10px;font:900 10px Orbitron;letter-spacing:1px}
+.rank-track{height:12px;background:#27344b;border-radius:20px;overflow:hidden;margin:11px 0 6px;box-shadow:inset 0 2px 5px #0008}
+.rank-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4e9dff,#bd72ff,#ffcf6b);border-radius:20px;transition:width 1.5s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 14px #9d85ff99}
+.rank-result small{color:#9eacc1;font-size:10px}
+.performance{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.performance div{background:#111d30;border-radius:10px;padding:10px}.performance b{display:block;font:900 16px Orbitron}.performance small{font-size:9px;color:#9eacc1}
+.pack-card-reveal{width:104px;height:148px;margin:0 auto;border-radius:14px;border:3px solid #fff;background:linear-gradient(145deg,#16213b,#3d2b72);display:grid;place-items:center;font:900 12px Orbitron;box-shadow:0 15px 40px #0009,0 0 28px #a978ff88;transform:translateY(35px) scale(.65) rotate(-12deg);opacity:0;animation:packCardFly .8s .15s cubic-bezier(.18,.9,.25,1.2) forwards}
+.pack-card-reveal .value{font:900 29px Orbitron;text-shadow:0 2px 7px #000}
+@keyframes packCardFly{55%{opacity:1;transform:translateY(-12px) scale(1.12) rotate(7deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
+@media(max-width:620px){.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.performance{grid-template-columns:1fr 1fr}.room-actions input{max-width:none;flex:1}}
 </style></head>
 <body>
 <header><div class="logo">UNO <span>CHAOS</span></div><div class="topright"><span class="pill">ARCADE EDITION</span><button class="ghost soundbtn" id="soundToggle">♫ SOUND ON</button><button class="ghost soundbtn" id="newGameTop">↻ NEW GAME</button></div></header>
@@ -339,13 +364,14 @@ footer{text-align:center;color:#65758e;font-size:10px;margin-top:20px}
 <label for="playerName">Your player name</label><input id="playerName" maxlength="16" value="Player 1" placeholder="Enter your name">
 <div class="setup-section-label">CPU OPPONENTS</div><div class="setup-choice-group"><button class="setup-choice" data-setting="opponents" data-value="1">1 RIVAL</button><button class="setup-choice active" data-setting="opponents" data-value="2">2 RIVALS</button><button class="setup-choice" data-setting="opponents" data-value="3">3 RIVALS</button></div><div class="setup-section-label">CPU DIFFICULTY</div><div class="setup-choice-group"><button class="setup-choice" data-setting="difficulty" data-value="chill">CHILL</button><button class="setup-choice active" data-setting="difficulty" data-value="chaos">CHAOS</button></div><div class="setup-section-label">MATCH TYPE</div><div class="setup-choice-group"><button class="setup-choice active" data-setting="mode" data-value="ranked">🏆 RANKED</button><button class="setup-choice" data-setting="mode" data-value="unranked">⚡ UNRANKED</button></div><div class="setupactions"><button class="primary" id="startBtn" type="button">START GAME ⚡</button><button class="secondary" id="howBtn">HOW TO PLAY</button></div>
 <p class="sub" style="margin:18px 0 0">Build your rival squad, choose your mode, and enter the chaos. Hover over buttons and cards for quick explanations.</p></section>
+<section class="room-panel" id="roomPanel"><h3>🌐 PRIVATE ROOM CODE</h3><p class="room-note">Create a code or enter a friend's code. Room-code sharing is currently a local preview; cross-device rooms activate after the Render server is deployed.</p><div class="room-actions"><button class="primary" id="createRoomBtn">CREATE ROOM CODE</button><input id="joinRoomInput" maxlength="6" placeholder="ENTER 6-CHAR CODE"><button class="secondary" id="joinRoomBtn">JOIN</button></div><div id="roomCodeDisplay"></div><div id="roomMessage" class="room-note" aria-live="polite"></div></section>
 <section id="game"><div class="table" id="tableRoot"><div class="tabletop"><div class="turntag">ROUND <b id="roundNum">01</b> / CHAOS</div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end"><div class="timerbox" id="timerBox">⏱ <strong id="turnTimer">20</strong>s</div><div class="roundinfo" id="direction">CLOCKWISE ↻</div></div></div>
 <div class="opponents" id="opponents"></div>
 <div class="center"><div class="pile drawstack"><div class="pilelabel">DRAW PILE</div><button class="pilebtn" id="drawBtn" aria-label="Draw a card"><div class="card"><span class="corner">UNO</span><span class="value">UNO</span><span class="corner bottom">UNO</span></div></button><div class="pilehint" id="deckCount">DRAW</div></div>
 <div class="pile discard"><div class="pilelabel">ACTIVE CARD</div><div id="discardCard"></div><div class="pilehint" id="activeColor">COLOR: RED</div></div></div>
 <div class="statusline" id="status">Your move. Play a matching card.</div>
 <div class="handarea"><div class="handtop"><h3>YOUR HAND <small id="handCount"></small></h3><small id="handHint">Tap a glowing card to play</small></div><div class="hand" id="hand"></div><div class="controls"><button class="uno-btn" id="unoBtn">UNO! <span>⚡</span></button><button class="secondary" id="passBtn" disabled>PASS TURN</button><button class="ghost" id="soundFxBtn">SOUND FX: ON</button></div></div>
-</div></section></div><section class="page-panel" id="collectionPage"><div class="collection-head"><div><h2>✦ THE COLLECTION</h2><p>Inspect every finish, equip your favorites, and open packs earned from wins.</p></div><div class="pill" id="collectionPackCount">0 PACKS</div></div><div class="collection-tools" id="collectionFilters"></div><div class="collection-grid" id="collectionGrid"></div></section><section class="page-panel" id="profilePage"><div id="profilePageContent"></div></section><footer>UNO: CHAOS MODE · Built for the chaos</footer></main>
+</div></section></div><section class="page-panel" id="collectionPage"><div class="collection-head"><div><h2>✦ THE COLLECTION</h2><p>Inspect every finish, equip your favorites, and open packs earned from wins.</p></div><div class="pill" id="collectionPackCount">0 PACKS</div></div><div class="collection-tools" id="collectionFilters"></div><div class="collection-grid" id="collectionGrid"></div><section class="stats-panel" id="matchStatsPanel"><h3>◈ CAREER STATISTICS</h3><div class="stat-grid" id="careerStatsGrid"></div></section><section class="store-panel" id="skinStore"><h3>✦ CHAOS MARKET</h3><p class="room-note">Spend coins on packs or unlock individual finishes. Higher rarities cost more.</p><div class="room-actions"><button class="primary" id="buyPackBtn">BUY PACK · 250 COINS</button></div><div class="store-grid" id="storeGrid"></div></section></section><section class="page-panel" id="profilePage"><div id="profilePageContent"></div></section><footer>UNO: CHAOS MODE · Built for the chaos</footer></main>
 <div class="overlay" id="overlay"><div class="modal" id="modal"></div></div><div class="toast" id="toast"></div><div class="confetti" id="confetti"></div>
 <script>
 (()=>{
@@ -443,6 +469,140 @@ function startGame(){
 getEl('startBtn').addEventListener('click',startGame);var animeTip=document.createElement('div');animeTip.className='anime-tooltip';document.body.appendChild(animeTip);function tipText(el){if(el.dataset.tip)return el.dataset.tip;if(el.title)return el.title;if(el.dataset.setting){var v=el.dataset.value,g=el.dataset.setting;var hints={opponents:{'1':'Play against one CPU rival.','2':'Play against two CPU rivals.','3':'Play against three CPU rivals.'},difficulty:{chill:'A relaxed CPU match with easier decisions.',chaos:'A tougher CPU that prioritizes powerful action cards.'},mode:{ranked:'Compete for rating. Wins grant rating and a card pack.',unranked:'Practice without rating changes. Wins still earn card packs.'}};return hints[g]&&hints[g][v]||'Choose this match setting.'}var t=(el.innerText||el.getAttribute('aria-label')||'').trim().replace(/\s+/g,' ');var map={'START GAME ⚡':'Start a match against your selected CPU rivals.','HOW TO PLAY':'Open the step-by-step beginner tutorial.','INVENTORY ✦':'Browse, inspect, equip, and unlock card skins.','UNO! ⚡':'Call UNO when you have one card left. Forgetting earns a two-card penalty.','PASS TURN':'End your turn after drawing an unplayable card.','DRAW':'Draw a card when you have no legal move.','SOUND FX: ON':'Toggle card sounds and impact effects.','♫ SOUND ON':'Toggle the game sound effects.','↻ NEW GAME':'Return to the arena setup and start a new match.'};return map[t]||(el.tagName==='BUTTON'?'Select: '+t:'')}document.addEventListener('pointerover',e=>{var el=e.target.closest('button,.card,[data-tip]');if(!el)return;var t=tipText(el);if(t){animeTip.textContent=t;animeTip.classList.add('show')}});document.addEventListener('pointermove',e=>{if(animeTip.classList.contains('show')){animeTip.style.left=Math.min(window.innerWidth-270,e.clientX+14)+'px';animeTip.style.top=Math.min(window.innerHeight-65,e.clientY+16)+'px'}});document.addEventListener('pointerout',e=>{if(e.target.closest('button,.card,[data-tip]'))animeTip.classList.remove('show')});document.addEventListener('focusin',e=>{var el=e.target.closest('button,.card,[data-tip]');if(el){var t=tipText(el);if(t){animeTip.textContent=t;animeTip.classList.add('show');var r=el.getBoundingClientRect();animeTip.style.left=Math.min(window.innerWidth-270,r.left)+'px';animeTip.style.top=Math.min(window.innerHeight-65,r.bottom+8)+'px'}}});document.addEventListener('focusout',()=>animeTip.classList.remove('show'));document.querySelectorAll('[data-setting]').forEach(b=>b.onclick=()=>{let g=b.dataset.setting;document.querySelectorAll('[data-setting="'+g+'"]').forEach(x=>x.classList.toggle('active',x===b));if(g==='opponents')selectedOpponents=+b.dataset.value;if(g==='difficulty')selectedDifficulty=b.dataset.value;if(g==='mode')currentMode=b.dataset.value;sound('tap')});
 document.querySelectorAll('[data-avatar-tab]').forEach(t=>t.onclick=()=>{document.querySelectorAll('[data-avatar-tab]').forEach(x=>x.classList.toggle('active',x===t));renderAvatarOptions()});
 getEl('inventoryBtn').onclick=showInventory;document.querySelectorAll('[data-page-tab]').forEach(b=>b.onclick=()=>switchMainTab(b.dataset.pageTab));refreshProfile();getEl('drawBtn').onclick=drawTurn;getEl('passBtn').onclick=()=>{if(hasDrawn){setStatus('You passed after drawing.');nextPlayer()}};getEl('unoBtn').onclick=()=>{if(gameState&&gameState.players[0].hand.length===1){mustCallUno=true;sound('uno');toast('UNO! LET EVERYONE KNOW!');setStatus('UNO CALLED. Now finish the job.')}};getEl('newGameTop').onclick=()=>{if(gameState&&!gameState.over&&!confirm('Start a new game?'))return; getEl('overlay').style.display='none';getEl('game').style.display='none';getEl('setup').style.display='block'};getEl('soundToggle').onclick=()=>{soundOn=!soundOn;getEl('soundToggle').textContent=soundOn?'♫ SOUND ON':'♫ SOUND OFF';sound('tap')};getEl('soundFxBtn').onclick=()=>{soundOn=!soundOn;getEl('soundFxBtn').textContent='SOUND FX: '+(soundOn?'ON':'OFF');getEl('soundToggle').textContent=soundOn?'♫ SOUND ON':'♫ SOUND OFF'};getEl('howBtn').onclick=openTutorial;function openTutorial(){var steps=[['01','MATCH A CARD','Play a card matching the active color or number. Wild cards can be played at any time.'],['02','NO MOVE? DRAW.','If you have no playable card, draw one. If it can be played, play it; otherwise press PASS TURN.'],['03','ACTION CARDS','SKIP skips the next player. REVERSE flips direction. +2 makes the next player draw two. WILD lets you choose a color. +4 makes the next player draw four.'],['04','CALL UNO!','When you play down to one card, hit the glowing UNO button before your next turn.'],['05','CHAOS CARDS','HAND SWAP trades your whole hand with the next player. CHAOS BLAST makes them draw three cards and skips their turn.'],['06','WIN & COLLECT','Empty your hand first. Ranked wins grant rating and a pack; unranked wins grant a pack without changing rating.']];var page=0;function draw(){var s=steps[page];getEl('modal').innerHTML='<div style="color:#ff8dbd;font:900 10px Orbitron;letter-spacing:2px">CHAOS ACADEMY · LESSON '+(page+1)+' / '+steps.length+'</div><h2 style="font-style:italic;text-shadow:2px 2px #d32c76">LEARN THE MAYHEM</h2><div class="tutorial-step"><div class="tutorial-number">'+s[0]+'</div><div><strong>'+s[1]+'</strong><p>'+s[2]+'</p></div></div><div class="custom-card-legend"><span>⇆ HAND SWAP</span><span>☄ CHAOS BLAST</span></div><div class="setupactions"><button class="secondary" id="tutorialBack" '+(page===0?'disabled':'')+'>BACK</button><button class="primary" id="tutorialNext">'+(page===steps.length-1?'LET’S PLAY':'NEXT →')+'</button></div><button class="ghost" id="tutorialClose">CLOSE</button>';getEl('overlay').style.display='flex';getEl('tutorialBack').onclick=()=>{page=Math.max(0,page-1);draw()};getEl('tutorialNext').onclick=()=>{if(page===steps.length-1){getEl('overlay').style.display='none';return}page++;draw()};getEl('tutorialClose').onclick=()=>getEl('overlay').style.display='none'}draw()}
+
+
+/* --- Chaos progression, match stats, room-code preview and market --- */
+gameProfile.coins=Number.isFinite(Number(gameProfile.coins))?Math.max(0,Number(gameProfile.coins)):500;
+gameProfile.stats=Object.assign({matches:0,wins:0,losses:0,totalTurns:0,bestHand:7,unoCalls:0,perfectUno:0,bestWinStreak:0,winStreak:0},gameProfile.stats||{});
+var chaosMatch={turns:0,maxHand:7,unoCalls:0,draws:0,started:0,oldRating:0,ranked:true};
+function rarityFor(id){
+ const mythic=['voidwalker','dragonscale','bloodmoon','pixelstorm','celestial','storm'];
+ const legendary=['gold','prism','thunder','inferno','hologram','samurai','royal'];
+ const epic=['galaxy','neon','glitch','lava','aurora','toxic','plasma','matrix'];
+ const rare=['carbon','ice','ocean','sunset','stealth','arctic'];
+ return mythic.includes(id)?'MYTHIC':legendary.includes(id)?'LEGENDARY':epic.includes(id)?'EPIC':rare.includes(id)?'RARE':'COMMON';
+}
+function rarityClass(r){return 'rarity-'+r.toLowerCase()}
+function skinCost(r){return ({COMMON:100,RARE:250,EPIC:450,LEGENDARY:800,MYTHIC:1400})[r]||100}
+function refreshCoins(){var el=document.getElementById('coinPill');if(el)el.textContent='✦ '+gameProfile.coins.toLocaleString()+' COINS';}
+function ensureEconomyUI(){
+ if(!document.getElementById('coinPill')){
+  var b=document.createElement('div');b.className='econbar';b.innerHTML='<div class="coinpill" id="coinPill">✦ '+gameProfile.coins+' COINS</div>';
+  var bar=getEl('profilebar');if(bar&&bar.parentNode)bar.parentNode.insertBefore(b,bar.nextSibling);
+ }
+ refreshCoins();
+}
+function updateCareerStats(){
+ var g=getEl('careerStatsGrid');if(!g)return;
+ var st=gameProfile.stats;
+ var items=[['MATCHES',st.matches],['WINS',st.wins],['WIN RATE',st.matches?Math.round(st.wins/st.matches*100)+'%':'0%'],['LOSSES',st.losses],['TOTAL TURNS',st.totalTurns],['BEST HAND',st.bestHand],['UNO CALLS',st.unoCalls],['WIN STREAK',st.bestWinStreak]];
+ g.innerHTML=items.map(x=>'<div class="stat-tile"><b>'+x[1]+'</b><small>'+x[0]+'</small></div>').join('');
+}
+function updateStore(){
+ var g=getEl('storeGrid');if(!g)return;
+ g.innerHTML=SKINS.filter(x=>x.id!=='classic').map(s=>{
+  var r=rarityFor(s.id),cost=skinCost(r),owned=gameProfile.owned.includes(s.id);
+  return '<article class="store-item"><div class="skinpreview"><div class="card skin-'+s.id+'"><span class="value">7</span></div></div><strong>'+s.name+'</strong><small>'+s.desc+'</small><span class="rarity '+rarityClass(r)+'">'+r+'</span><button class="'+(owned?'secondary':'primary')+'" data-buy-skin="'+s.id+'" '+(owned?'disabled':'')+'>'+(owned?'OWNED':'BUY · '+cost+' ✦')+'</button></article>';
+ }).join('');
+ g.querySelectorAll('[data-buy-skin]').forEach(btn=>btn.onclick=()=>{
+  var skin=SKINS.find(x=>x.id===btn.dataset.buySkin);if(!skin||gameProfile.owned.includes(skin.id))return;
+  var price=skinCost(rarityFor(skin.id));if(gameProfile.coins<price){toast('NOT ENOUGH COINS!');return}
+  gameProfile.coins-=price;gameProfile.owned.push(skin.id);saveProfile();refreshCoins();renderCollection();updateStore();updateCareerStats();toast(skin.name+' UNLOCKED!');
+ });
+}
+function updateEconomyPanels(){ensureEconomyUI();updateCareerStats();updateStore();}
+function animateRankProgress(before,after,earned){
+ var rank=currentRank(),next=RANKS[RANKS.indexOf(rank)+1];
+ var oldFloor=Math.max(0,Math.min(RANKS.length-1,Number(gameProfile.rankFloor)||0));
+ var oldRank=RANKS[oldFloor]||RANKS[0];
+ var from=Math.max(oldRank.min,Math.min(before,oldRank.max===Infinity?before:oldRank.max));
+ var to=after;
+ var modal=getEl('modal');if(!modal)return;
+ var pct=next?Math.max(0,Math.min(100,(to-rank.min)/(next.min-rank.min)*100)):100;
+ var startPct=oldRank===rank?Math.max(0,Math.min(100,(from-rank.min)/(next?next.min-rank.min:1)*100)):0;
+ var node=document.createElement('div');node.className='rank-result';
+ node.innerHTML='<div class="rank-result-top"><span>'+rank.name+' PROGRESS</span><span>'+(earned>=0?'+':'')+earned+' RP</span></div><div class="rank-track"><i id="rankAnimatedFill" style="width:'+startPct+'%"></i></div><small>'+after+' RP · '+(next?Math.max(0,next.min-after)+' RP TO '+next.name:'MAX RANK')+'</small>';
+ modal.insertBefore(node,modal.querySelector('#again')||null);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{var fill=getEl('rankAnimatedFill');if(fill)fill.style.width=pct+'%'}));
+ if(currentRank().name!==oldRank.name){node.insertAdjacentHTML('afterbegin','<div class="rarity rarity-mythic" style="margin-bottom:8px">RANK PROMOTION · '+currentRank().name+'</div>')}
+}
+function performanceScore(won){
+ var t=chaosMatch, score=0;
+ score+=Math.min(20,t.unoCalls*5);
+ score+=Math.max(0,10-Math.max(0,t.turns-8));
+ score+=Math.max(0,10-Math.max(0,t.draws*2));
+ if(won)score+=10;
+ return Math.max(0,Math.min(40,score));
+}
+function awardResult(won){
+ var before=gameProfile.rating,base=currentMode==='ranked'?(won?25:-8):0;
+ var perf=performanceScore(won),bonus=currentMode==='ranked'&&won?Math.round(perf*.25):0;
+ var delta=base+bonus;
+ if(currentMode==='ranked')addRating(delta);
+ if(won){gameProfile.packs++;gameProfile.coins+=100+perf*2;gameProfile.stats.wins++;gameProfile.stats.winStreak++;gameProfile.stats.bestWinStreak=Math.max(gameProfile.stats.bestWinStreak,gameProfile.stats.winStreak)}
+ else{gameProfile.coins+=35+Math.round(perf);gameProfile.stats.losses++;gameProfile.stats.winStreak=0}
+ gameProfile.stats.matches++;gameProfile.stats.totalTurns+=chaosMatch.turns;
+ gameProfile.stats.bestHand=Math.max(gameProfile.stats.bestHand,chaosMatch.maxHand);
+ gameProfile.stats.unoCalls+=chaosMatch.unoCalls;
+ if(won&&chaosMatch.unoCalls>0)gameProfile.stats.perfectUno++;
+ saveProfile();refreshProfile();refreshCoins();updateCareerStats();
+ gameProfile._lastMatch={before,after:gameProfile.rating,delta,perf,turns:chaosMatch.turns,maxHand:chaosMatch.maxHand,unoCalls:chaosMatch.unoCalls,won};
+}
+var baseStartGameCore=startGameCore;
+startGameCore=function(){chaosMatch={turns:0,maxHand:7,unoCalls:0,draws:0,started:Date.now(),oldRating:gameProfile.rating,ranked:currentMode==='ranked'};baseStartGameCore();};
+var baseRender=render;
+render=function(){baseRender();if(gameState&&gameState.players&&gameState.players[0]){chaosMatch.maxHand=Math.max(chaosMatch.maxHand,gameState.players[0].hand.length)}};
+var baseNextPlayer=nextPlayer;
+nextPlayer=function(){if(gameState&&gameState.current===0)chaosMatch.turns++;baseNextPlayer();};
+var baseDrawTurn=drawTurn;
+drawTurn=function(){var before=gameState&&gameState.players[0].hand.length;baseDrawTurn();if(gameState&&gameState.players[0].hand.length>(before||0)){chaosMatch.draws++;chaosMatch.maxHand=Math.max(chaosMatch.maxHand,gameState.players[0].hand.length)}};
+var basePlayCard=playCard;
+playCard=function(pi,ci){var p=gameState&&gameState.players[pi],card=p&&p.hand[ci];if(pi===0&&card&&p.hand.length===2&&card.value!==''){}basePlayCard(pi,ci);if(pi===0&&p&&gameState&&!gameState.over)chaosMatch.maxHand=Math.max(chaosMatch.maxHand,p.hand.length)};
+var baseUnoClick=getEl('unoBtn').onclick;
+getEl('unoBtn').onclick=function(){if(gameState&&gameState.players[0].hand.length===1){chaosMatch.unoCalls++;}if(baseUnoClick)baseUnoClick();};
+var baseWin=win;
+win=function(pi){
+ baseWin(pi);
+ var last=gameProfile._lastMatch;if(!last)return;
+ var m=getEl('modal');
+ var summary=document.createElement('div');summary.className='rank-result';
+ summary.innerHTML='<div class="rank-result-top"><span>⚡ MATCH PERFORMANCE</span><span>'+last.perf+'/40</span></div><div class="performance"><div><b>'+last.turns+'</b><small>YOUR TURNS</small></div><div><b>'+last.maxHand+'</b><small>MAX CARDS HELD</small></div><div><b>'+last.unoCalls+'</b><small>UNO CALLS</small></div></div><small>'+ (last.perf>=28?'S-RANK PERFORMANCE · BIG BOOST!':last.perf>=18?'A-RANK PERFORMANCE · NICE PLAY!':'KEEP PUSHING · BUILD YOUR BONUS!')+'</small>';
+ var anchor=m.querySelector('.rank-result');if(anchor)m.insertBefore(summary,anchor);else m.insertBefore(summary,m.querySelector('#again'));
+ if(currentMode==='ranked')animateRankProgress(last.before,last.after,last.delta);
+ var reward=m.querySelector('p[style*="ffd66b"]');if(reward)reward.textContent=(pi===0?'WIN REWARDS · +100 COINS · +1 PACK':'LOSS REWARDS · +35 COINS')+' · '+(last.delta>=0?'+':'')+last.delta+' RP';
+};
+var baseOpenCardPack=openCardPack;
+openCardPack=function(){
+ if(!gameProfile.packs)return;
+ var button=getEl('collectionOpenPack');if(button)button.disabled=true;
+ gameProfile.packs--;var locked=SKINS.filter(s=>!gameProfile.owned.includes(s.id));
+ var prize=locked.length?locked[Math.floor(Math.random()*locked.length)]:null;
+ var reveal=document.createElement('div');reveal.className='pack-reveal';
+ reveal.innerHTML='<div class="pack-glow"></div><div class="pack-box">✦ PACK ✦</div>';
+ var modal=getEl('modal');modal.innerHTML='<h2>CRACKING OPEN...</h2><p>A finish is bursting out of the pack!</p>';modal.appendChild(reveal);getEl('overlay').style.display='flex';sound('wild');
+ requestAnimationFrame(()=>reveal.classList.add('opening'));
+ setTimeout(()=>{
+  if(prize){gameProfile.owned.push(prize.id);var rarity=rarityFor(prize.id);reveal.innerHTML='<div class="pack-glow"></div><div class="pack-card-reveal skin-'+prize.id+'"><span class="value">✦</span></div><div class="pack-prize">✦ '+rarity+' DROP ✦<br>'+prize.name+'</div>'}
+  else{gameProfile.coins+=100;reveal.innerHTML='<div class="pack-glow"></div><div class="pack-prize">DUPLICATE CONVERTED<br><br>+100 COINS</div>'}
+  saveProfile();refreshProfile();refreshCoins();updateStore();
+  setTimeout(()=>{getEl('overlay').style.display='none';showInventory()},1550);
+ },850);
+};
+getEl('buyPackBtn')?.addEventListener('click',()=>{
+ if(gameProfile.coins<250){toast('YOU NEED 250 COINS!');return}
+ gameProfile.coins-=250;gameProfile.packs++;saveProfile();refreshCoins();updateEconomyPanels();renderCollection();toast('PACK PURCHASED! OPEN IT!');
+});
+function localRoomCode(){return Math.random().toString(36).slice(2,8).toUpperCase()}
+getEl('createRoomBtn')?.addEventListener('click',()=>{
+ var code=localRoomCode();getEl('roomCodeDisplay').innerHTML='<div class="room-code">'+code+'</div><button class="secondary" id="copyRoomCode">COPY CODE</button>';
+ getEl('copyRoomCode').onclick=()=>{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).then(()=>toast('ROOM CODE COPIED!')).catch(()=>toast('CODE: '+code));else toast('CODE: '+code)};
+ getEl('roomMessage').textContent='Room code created. Share it with a friend; cross-device joining needs the online server deployment.';
+});
+getEl('joinRoomBtn')?.addEventListener('click',()=>{
+ var code=(getEl('joinRoomInput').value||'').trim().toUpperCase();
+ getEl('roomMessage').textContent=/^[A-Z0-9]{6}$/.test(code)?'Code format looks good. Live room lookup will work once the Render server is deployed.':'Enter a valid six-character room code.';
+});
+ensureEconomyUI();updateEconomyPanels();
 
 })();
 </script></body></html>
