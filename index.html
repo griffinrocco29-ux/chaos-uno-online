@@ -557,7 +557,7 @@ nextPlayer=function(){if(gameState&&gameState.current===0)chaosMatch.turns++;bas
 var baseDrawTurn=drawTurn;
 drawTurn=function(){var before=gameState&&gameState.players[0].hand.length;baseDrawTurn();if(gameState&&gameState.players[0].hand.length>(before||0)){chaosMatch.draws++;chaosMatch.maxHand=Math.max(chaosMatch.maxHand,gameState.players[0].hand.length)}};
 var basePlayCard=playCard;
-playCard=function(pi,ci){var p=gameState&&gameState.players[pi],card=p&&p.hand[ci];if(pi===0&&card&&p.hand.length===2&&card.value!==''){}basePlayCard(pi,ci);if(pi===0&&p&&gameState&&!gameState.over)chaosMatch.maxHand=Math.max(chaosMatch.maxHand,p.hand.length)};
+playCard=function(pi,ci){var p=gameState&&gameState.players[pi],card=p&&p.hand[ci],valid=!!(p&&card&&gameState&&gameState.current===pi&&!gameState.over&&(card.color==='wild'||card.color===gameState.activeColor||card.value===top().value)&&!(pi===0&&hasDrawn&&gameState.drawnCard!==card));basePlayCard(pi,ci);if(pi===0&&valid)chaosMatch.turns++;if(pi===0&&p&&gameState&&!gameState.over)chaosMatch.maxHand=Math.max(chaosMatch.maxHand,p.hand.length)};
 var baseUnoClick=getEl('unoBtn').onclick;
 getEl('unoBtn').onclick=function(){if(gameState&&gameState.players[0].hand.length===1){chaosMatch.unoCalls++;}if(baseUnoClick)baseUnoClick();};
 var baseWin=win;
@@ -582,7 +582,7 @@ openCardPack=function(){
  var modal=getEl('modal');modal.innerHTML='<h2>CRACKING OPEN...</h2><p>A finish is bursting out of the pack!</p>';modal.appendChild(reveal);getEl('overlay').style.display='flex';sound('wild');
  requestAnimationFrame(()=>reveal.classList.add('opening'));
  setTimeout(()=>{
-  if(prize){gameProfile.owned.push(prize.id);var rarity=rarityFor(prize.id);reveal.innerHTML='<div class="pack-glow"></div><div class="pack-card-reveal skin-'+prize.id+'"><span class="value">✦</span></div><div class="pack-prize">✦ '+rarity+' DROP ✦<br>'+prize.name+'</div>'}
+  if(prize){gameProfile.owned.push(prize.id);var rarity=rarityFor(prize.id);reveal.innerHTML='<div class="pack-glow"></div><div class="pack-card-reveal card skin-'+prize.id+'"><span class="value">✦</span></div><div class="pack-prize">✦ '+rarity+' DROP ✦<br>'+prize.name+'</div>'}
   else{gameProfile.coins+=100;reveal.innerHTML='<div class="pack-glow"></div><div class="pack-prize">DUPLICATE CONVERTED<br><br>+100 COINS</div>'}
   saveProfile();refreshProfile();refreshCoins();updateStore();
   setTimeout(()=>{getEl('overlay').style.display='none';showInventory()},1550);
