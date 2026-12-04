@@ -398,6 +398,38 @@ main{max-width:none;min-height:100vh;padding:0 16px 84px;display:flex;flex-direc
 .table{background:radial-gradient(ellipse at center,#15516b 0,#0b344c 55%,#06263c 100%);border-color:#65b7c9}
 @media(max-width:520px){.landing-card-mark{right:-35px;top:30px;transform:scale(.82) rotate(14deg)}.landing-footer{font-size:7px}.main-tab{font-size:8px;padding:9px 5px}main{padding-left:10px;padding-right:10px}}
 
+
+/* ===== CONSISTENT BLUE / GOLD APP THEME ===== */
+:root{--bg:#062b45;--panel:#0b3b58;--line:#4c9ab3;--muted:#b6dce6;--white:#f4fbff;--red:#f06b78;--blue:#48c4df;--green:#65d6b5;--yellow:#ffdf70}
+body{background:radial-gradient(ellipse at 50% 0%,#176b89 0%,#0b4969 48%,#06283f 100%);color:#f4fbff}
+body:before{opacity:.18;background-image:linear-gradient(#b5e8f018 1px,transparent 1px),linear-gradient(90deg,#b5e8f018 1px,transparent 1px);background-size:48px 48px}
+button{border-radius:12px}
+.primary{background:linear-gradient(120deg,#f4ce58,#ffe99a);color:#294b5b;box-shadow:0 7px 22px #f5d45b30}
+.secondary,.ghost{background:#0b4564;border:1px solid #4d9bb5;color:#e9faff}
+.pill{border-color:#69b8cc;color:#d7f5fa;background:#07334dbb}
+#collectionPage,.store-panel,.stats-panel,.profile-page,.profile-panel,.room-panel,#setup{background:linear-gradient(145deg,#0e4c69,#08334f)!important;border:1px solid #55a9c1!important;box-shadow:0 18px 55px #001d30aa}
+#collectionPage{color:#f4fbff}
+#collectionPage h2,#collectionPage h3,.store-panel h2,.store-panel h3,.stats-panel h3,#setup h2,.room-panel h3{color:#ffe17a}
+#collectionPage p,#collectionPage small,.collection-head p,.room-note{color:#c1e3eb}
+.collection-card,.theme-pack,.store-item,.stat-tile,.profile-card,.profile-section,.daily-shop-feature,.daily-offer{background:linear-gradient(145deg,#0a3a57,#072b43)!important;border-color:#397f9a!important;color:#f2fbff}
+.collection-card:hover,.theme-pack:hover,.store-item:hover{border-color:#f0d46f!important}
+.collection-card h3,.collection-card strong,.theme-pack h3,.theme-pack strong,.store-item h3,.store-item strong{color:#fff0ae}
+.collection-card p,.theme-pack p,.store-item p,.stat-tile small{color:#b8dce6}
+input,select,textarea{background:#062c46!important;border-color:#438ba5!important;color:#f4fbff!important}
+input::placeholder,textarea::placeholder{color:#8dbdcb}
+input:focus,select:focus,textarea:focus{border-color:#ffe17a!important;box-shadow:0 0 0 3px #ffe17a22!important}
+.setup-choice{background:#0a3b58!important;border:1px solid #4389a2!important;color:#d8f3f8!important}
+.setup-choice.active{background:linear-gradient(120deg,#ffe17a,#fff0b4)!important;color:#31546a!important;border-color:#fff0b4!important}
+#game .table{border-color:#58a9c0;background:radial-gradient(ellipse at center,#14536d 0,#0b3a55 55%,#062940 100%)}
+.main-tabs{background:#052b43ed;border:1px solid #65b7cb88;box-shadow:0 10px 30px #001b2c99}
+.main-tab{color:#c2eaf1}
+.main-tab.active{background:linear-gradient(120deg,#ffe17a,#fff1b9);color:#31546a}
+.page-panel.active{animation:pageIn .22s ease}
+#collectionPage,#shopPage,#profilePage{margin-bottom:90px}
+#setup,#roomPanel{color:#f4fbff}
+.menu-back{background:#0b4565!important;color:#e9faff!important;border-color:#64b8ce!important}
+@media(max-width:600px){#collectionPage{padding:15px;margin:10px 0 90px}.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.main-tabs{bottom:8px}}
+
 </style></head>
 <body>
 <header><div class="logo">UNO <span>CHAOS</span></div><div class="topright"><span class="pill">ARCADE EDITION</span><button class="ghost soundbtn" id="soundToggle">♫ SOUND ON</button><button class="ghost soundbtn" id="newGameTop">↻ NEW GAME</button></div></header>
@@ -759,12 +791,15 @@ ensureEconomyUI();updateEconomyPanels();updateDailyShopTimer();window.__chaosSho
    if(game) game.style.display='none';
  };
  document.getElementById('quickGameBtn')?.addEventListener('click',()=>{
+   const mode=document.querySelector('[data-setting="mode"][data-value="unranked"]');
+   if(mode) mode.click();
+   if(landing) landing.style.display='none';
    if(setup) setup.style.display='none';
    if(room) room.style.display='none';
-   if(landing) landing.style.display='none';
-   const mode=document.querySelector('[data-setting="mode"][data-value="unranked"]');
-   if(mode){document.querySelectorAll('[data-setting="mode"]').forEach(b=>b.classList.toggle('active',b===mode));}
-   if(typeof startGame==='function') startGame();
+   /* Use the real, already-wired Start Game control. startGame is scoped inside
+      the game's main script closure, so it is not available on window here. */
+   const start=document.getElementById('startBtn');
+   if(start) start.click();
  });
  document.getElementById('matchmakingBtn')?.addEventListener('click',showRooms);
  document.getElementById('singlePlayerBtn')?.addEventListener('click',showSetup);
