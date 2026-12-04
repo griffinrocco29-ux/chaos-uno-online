@@ -477,6 +477,76 @@ input:focus,select:focus,textarea:focus{border-color:#ffe17a!important;box-shado
 #game .table .hand{min-height:180px;padding:30px 34px 8px}
 #game .table .controls{margin-top:0;padding-bottom:2px}
 @media(max-width:620px){#game .table{min-height:670px;padding:13px;border-radius:22px}#game .table .player.seat-left{left:5px;top:40%}#game .table .player.seat-right{right:5px;top:40%}#game .table .avatar{width:34px;height:34px}#game .table .back{width:18px;height:26px;margin-left:-11px}#game .table .center{top:43%;gap:22px}#game .table .center:before{width:185px;height:155px}#game .table .center:after{top:-75px}#game .table .center .card{width:70px;height:104px}#game .table .discard .card{width:78px;height:116px}#game .table .statusline{top:61%;font-size:10px}#game .table .handarea{padding:0 8px 8px}#game .table .hand{min-height:160px;padding:25px 22px 7px}#game .table .controls button{min-width:90px;padding:10px 12px}}
+
+/* FULL-VIEWPORT ARENA POLISH */
+#game{position:fixed!important;inset:10px!important;z-index:1000!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;background:transparent!important}
+#game .table{width:100%;height:100%;min-height:0!important;box-sizing:border-box;padding:clamp(18px,2.3vw,34px);border-radius:clamp(22px,3vw,38px);overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#3193aa 0,#17647f 42%,#0a344f 78%,#06263d 100%);border:2px solid #83d8e9;box-shadow:inset 0 0 120px #001a2d99,inset 0 0 24px #a5f4ff30,0 22px 70px #0009}
+#game .table:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.3;background:radial-gradient(ellipse at center,transparent 42%,#031e34 100%),repeating-linear-gradient(45deg,transparent 0 45px,#baf5ff08 46px 47px)}
+#game .table:after{inset:16px;border-radius:26px;border-color:#c2f6ff35;background:repeating-radial-gradient(ellipse at center,transparent 0 48px,#d0faff0a 49px 50px)}
+#game .tabletop{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:8}
+#game .turntag,#game .timerbox,#game .roundinfo{font-size:clamp(11px,.95vw,15px);padding:9px 14px;border:1px solid #a8edff55;border-radius:999px;background:#052b43a8;color:#e9fbff;backdrop-filter:blur(8px)}
+#game .table .player.seat-top{top:clamp(62px,9vh,105px)}
+#game .table .player.seat-left{left:clamp(18px,4vw,64px);top:44%}
+#game .table .player.seat-right{right:clamp(18px,4vw,64px);top:44%}
+#game .table .avatar{width:clamp(48px,5vw,68px);height:clamp(48px,5vw,68px);font-size:clamp(20px,2vw,27px);border-width:3px;box-shadow:0 6px 18px #0019,0 0 18px #8ceeff55}
+#game .table .pname{font-size:clamp(11px,1vw,14px);letter-spacing:.4px}
+#game .table .count{font-size:clamp(9px,.8vw,11px)}
+#game .table .backs{min-height:clamp(42px,5vw,64px)}
+#game .table .back{width:clamp(27px,2.9vw,40px);height:clamp(39px,4.2vw,57px);margin-left:clamp(-22px,-1.5vw,-13px);border-radius:7px;box-shadow:0 4px 9px #001b}
+#game .table .center{top:47%;gap:clamp(55px,10vw,145px)}
+#game .table .center:before{width:clamp(250px,29vw,410px);height:clamp(210px,24vw,340px);border-width:clamp(7px,.8vw,12px);border-color:#8ceaff55;border-left-color:#e4fcff;border-bottom-color:#6ed9f1;box-shadow:0 0 36px #8deaff77,inset 0 0 30px #8deaff33}
+#game .table .center:after{content:"➤";left:50%;top:50%;font-size:clamp(25px,3vw,42px);color:#efffff;text-shadow:0 0 15px #65eaff,0 2px 5px #002;animation:arenaArrowCW 5s linear infinite;transform-origin:center}
+#game .table .center.direction-reverse:after{animation-name:arenaArrowCCW}
+@keyframes arenaArrowCW{from{transform:translate(-50%,-50%) rotate(0deg) translateY(clamp(-150px,-11vw,-105px)) rotate(90deg)}to{transform:translate(-50%,-50%) rotate(360deg) translateY(clamp(-150px,-11vw,-105px)) rotate(90deg)}}
+@keyframes arenaArrowCCW{from{transform:translate(-50%,-50%) rotate(0deg) translateY(clamp(-150px,-11vw,-105px)) rotate(-90deg)}to{transform:translate(-50%,-50%) rotate(-360deg) translateY(clamp(-150px,-11vw,-105px)) rotate(-90deg)}}
+#game .table .center .card{width:clamp(94px,9vw,132px);height:clamp(140px,13vw,194px)}
+#game .table .discard .card{width:clamp(104px,10vw,145px);height:clamp(155px,14vw,210px);box-shadow:0 0 0 5px #d5faffaa,0 15px 34px #001b2b99,0 0 35px #8deaffaa}
+#game .table .pilelabel{font-size:clamp(10px,.9vw,13px);letter-spacing:2.5px;text-shadow:0 2px 8px #001}
+#game .table .pilehint{font-size:clamp(10px,.85vw,12px);color:#dcf8ff}
+#game .table .statusline{top:69%;font-size:clamp(12px,1vw,15px);font-weight:800;color:#effdff;letter-spacing:.5px}
+#game .table .handarea{padding:0 clamp(20px,3vw,46px) clamp(12px,1.8vh,22px);background:linear-gradient(0deg,#052940ee 0%,#07334bbd 72%,transparent 100%)}
+#game .table .handtop h3{font-size:clamp(13px,1.1vw,17px);letter-spacing:1.8px}
+#game .table .handtop small{font-size:clamp(10px,.8vw,12px)}
+#game .table .hand{min-height:clamp(175px,23vh,260px);padding:clamp(28px,4vh,48px) 45px 8px;justify-content:center}
+#game .table .hand .card{width:clamp(72px,7vw,102px);height:clamp(108px,10vw,150px);margin-left:clamp(-42px,-3vw,-25px)}
+#game .table .hand .card:first-child{margin-left:0}
+#game .table .hand .card.hover-reveal{transform:translateY(-42px) rotate(0deg) scale(1.17)}
+#game .table .controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+#game .table .controls button{min-width:clamp(112px,12vw,160px);padding:12px 18px;font-size:clamp(10px,.9vw,13px);border-radius:999px;box-shadow:0 5px 16px #0017}
+#game .table .draw-stack-badge{z-index:9}
+@media(max-width:760px){
+#game{inset:5px!important}
+#game .table{border-radius:20px;padding:12px}
+#game .tabletop{align-items:flex-start}
+#game .table .player.seat-top{top:66px}
+#game .table .player.seat-left{left:5px;top:39%}
+#game .table .player.seat-right{right:5px;top:39%}
+#game .table .avatar{width:38px;height:38px}
+#game .table .back{width:22px;height:32px;margin-left:-12px}
+#game .table .center{top:43%;gap:35px}
+#game .table .center:before{width:205px;height:165px;border-width:7px}
+#game .table .center:after{font-size:24px}
+@keyframes arenaArrowCW{from{transform:translate(-50%,-50%) rotate(0deg) translateY(-88px) rotate(90deg)}to{transform:translate(-50%,-50%) rotate(360deg) translateY(-88px) rotate(90deg)}}
+@keyframes arenaArrowCCW{from{transform:translate(-50%,-50%) rotate(0deg) translateY(-88px) rotate(-90deg)}to{transform:translate(-50%,-50%) rotate(-360deg) translateY(-88px) rotate(-90deg)}}
+#game .table .center .card{width:67px;height:100px}
+#game .table .discard .card{width:76px;height:114px}
+#game .table .pilelabel{font-size:8px}
+#game .table .statusline{top:59%;width:85%;font-size:10px}
+#game .table .handarea{padding:0 5px 7px}
+#game .table .hand{min-height:clamp(140px,22vh,190px);padding:24px 18px 6px;justify-content:flex-start}
+#game .table .hand .card{width:clamp(54px,12vw,76px);height:clamp(81px,18vw,114px);margin-left:-25px}
+#game .table .hand .card:first-child{margin-left:0}
+#game .table .hand .card.hover-reveal{transform:translateY(-30px) rotate(0deg) scale(1.12)}
+#game .table .controls{gap:6px}
+#game .table .controls button{min-width:0;padding:9px 12px;font-size:9px}
+}
+@media(max-height:720px) and (min-width:761px){
+#game .table .center{top:44%}
+#game .table .hand{min-height:150px;padding-top:24px}
+#game .table .hand .card{height:clamp(88px,15vh,120px)}
+#game .table .discard .card{height:clamp(112px,19vh,150px)}
+#game .table .statusline{top:66%}
+}
 </style></head>
 <body>
 <header><div class="logo">UNO <span>CHAOS</span></div><div class="topright"><span class="pill">ARCADE EDITION</span><button class="ghost soundbtn" id="soundToggle">♫ SOUND ON</button><button class="ghost soundbtn" id="newGameTop">↻ NEW GAME</button></div></header>
@@ -578,7 +648,7 @@ function chooseCpuWildColor(hand){
 function top(){return gameState.discard[gameState.discard.length-1]}
 function canPlay(card){if(gameState?.pendingDraw>0)return card.value==='+2'||card.value==='+4'||card.value==='blast';return card.color==='wild'||card.color===gameState.activeColor||card.value===top().value}
 function render(){if(!gameState)return;let players=getEl('opponents');players.innerHTML='';gameState.players.forEach((p,i)=>{if(p.human)return;let el=document.createElement('div');let cpuCount=gameState.players.length-1;let seat=cpuCount===1?'seat-top':cpuCount===2?(i===1?'seat-left':'seat-right'):i===1?'seat-top':i===2?'seat-left':'seat-right';el.className='player '+seat+' '+(gameState.current===i?'active':'');el.innerHTML=`<div class="backs">${Array.from({length:Math.min(p.hand.length,5)},(_,j)=>'<i class="back" style="--back-index:'+j+'"></i>').join('')}</div><div class="avatar">${p.icon}</div><div class="pname">${p.name}</div><div class="count">${p.hand.length} CARDS</div>`;players.append(el)});
-getEl('discardCard').innerHTML=cardHTML(top()).replace('class="card ','class="card skin-'+gameProfile.equipped+' ');getEl('discardCard').classList.remove('played-pop');void getEl('discardCard').offsetWidth;getEl('discardCard').classList.add('played-pop');getEl('activeColor').textContent='COLOR: '+gameState.activeColor.toUpperCase();getEl('deckCount').textContent=gameState.deck.length+' CARDS LEFT';getEl('direction').textContent=gameState.direction===1?'CLOCKWISE ↻':'COUNTER-CLOCKWISE ↺';
+getEl('discardCard').innerHTML=cardHTML(top()).replace('class="card ','class="card skin-'+gameProfile.equipped+' ');getEl('discardCard').classList.remove('played-pop');void getEl('discardCard').offsetWidth;getEl('discardCard').classList.add('played-pop');getEl('activeColor').textContent='COLOR: '+gameState.activeColor.toUpperCase();getEl('deckCount').textContent=gameState.deck.length+' CARDS LEFT';getEl('direction').textContent=gameState.direction===1?'CLOCKWISE ↻':'COUNTER-CLOCKWISE ↺';let directionRing=document.querySelector('#game .center');if(directionRing)directionRing.classList.toggle('direction-reverse',gameState.direction===-1);
 let hand=getEl('hand');hand.innerHTML='';let handSize=gameState.players[0].hand.length;gameState.players[0].hand.forEach((c,i)=>{let wrap=document.createElement('div');wrap.innerHTML=cardHTML(c);let el=wrap.firstElementChild;el.classList.add('skin-'+gameProfile.equipped);el.classList.add('card-slide');el.dataset.cardIndex=i;let offset=i-(handSize-1)/2;el.style.setProperty('--tilt',`${offset*2.1}deg`);el.style.setProperty('--fan-lift',`${Math.abs(offset)*1.15}px`);el.style.zIndex=String(10-Math.round(Math.abs(offset)));let legal=canPlay(c)&&gameState.current===0&&!gameState.over&&(!hasDrawn||gameState.drawnCard===c);el.classList.add(legal?'playable':'unplayable');el.addEventListener('click',()=>playCard(0,i));hand.append(el)});
 hand.onpointermove=function(ev){var cards=Array.from(hand.children);var x=ev.clientX,y=ev.clientY,best=null,bestDist=Infinity;cards.forEach(function(card){var r=card.getBoundingClientRect();if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom){var d=Math.abs(x-(r.left+r.width/2));if(d<bestDist){best=card;bestDist=d}}});cards.forEach(function(card){card.classList.toggle('hover-reveal',card===best)})};hand.onpointerleave=function(){hand.querySelectorAll('.hover-reveal').forEach(function(card){card.classList.remove('hover-reveal')})};getEl('handCount').textContent=`· ${gameState.players[0].hand.length} CARDS`;getEl('passBtn').disabled=!(hasDrawn&&gameState.current===0&&!(gameState.pendingDraw>0));getEl('drawBtn').disabled=gameState.current!==0||gameState.over||(hasDrawn&&!(gameState.pendingDraw>0));getEl('unoBtn').disabled=gameState.players[0].hand.length!==1||gameState.current!==0;getEl('handHint').textContent=gameState.pendingDraw>0?'STACK INCOMING: play +2/+4 or draw '+gameState.pendingDraw+' cards':hasDrawn?'Play the drawn card or pass':'Tap a glowing card to play';updateDrawStackFX();}
 function updateDrawStackFX(){var root=getEl('tableRoot'),pile=getEl('discardCard');if(!root||!pile)return;var amount=gameState&&gameState.pendingDraw||0,active=amount>0,heat=amount>=16?5:amount>=12?4:amount>=8?3:amount>=4?2:1;root.classList.toggle('draw-stack-active',active);root.classList.remove('heat-1','heat-2','heat-3','heat-4','heat-5');pile.classList.remove('pile-burning','heat-1','heat-2','heat-3','heat-4','heat-5');var badge=root.querySelector('.draw-stack-badge'),flame=pile.querySelector('.pile-fire');if(active){root.classList.add('heat-'+heat);pile.classList.add('pile-burning','heat-'+heat);if(!badge){badge=document.createElement('div');badge.className='draw-stack-badge';root.appendChild(badge)}badge.innerHTML='🔥 DRAW STACK <strong>'+amount+'</strong>'+' <span class="heat-label">'+(['','HOT','BLAZING','INFERNO','PLASMA','ULTRA BLUE'][heat])+'</span>';if(!flame){flame=document.createElement('div');flame.className='pile-fire';flame.setAttribute('aria-hidden','true');pile.appendChild(flame)}}else{if(badge)badge.remove();if(flame)flame.remove()}}
