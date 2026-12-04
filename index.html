@@ -561,12 +561,12 @@ input:focus,select:focus,textarea:focus{border-color:#ffe17a!important;box-shado
 #game .table .center:before{content:none!important}
 #game .table .direction-orbit{position:absolute;left:50%;top:50%;width:clamp(158px,16vw,226px);height:clamp(158px,16vw,226px);transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:1;animation:discardOrbitSpin 6s linear infinite;filter:drop-shadow(0 0 8px #8ceeff88)}
 #game .table .direction-orbit:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 205deg,transparent 0deg,transparent 18deg,#a6f0ff22 25deg,#b8f4ff 95deg,#8beaff 250deg,transparent 315deg,transparent 360deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 9px),#000 calc(100% - 7px));mask:radial-gradient(farthest-side,transparent calc(100% - 9px),#000 calc(100% - 7px))}
-#game .table .direction-arrow{position:absolute;right:9%;top:8%;font-size:clamp(26px,2.8vw,39px);line-height:1;color:#efffff;text-shadow:0 0 8px #fff,0 0 19px #58eaff,0 2px 5px #002;transform:rotate(35deg)}
+#game .table .direction-arrow{position:absolute;left:50%;top:0%;right:auto;font-size:clamp(26px,2.8vw,39px);line-height:1;color:#efffff;text-shadow:0 0 8px #fff,0 0 19px #58eaff,0 2px 5px #002;transform:translate(-50%,-50%) rotate(0deg);transform-origin:50% 50%;filter:drop-shadow(0 0 5px #75eaff)}
 #game .table .center .discard{position:relative;z-index:2}
 #game .table .center .discard #discardCard{position:relative;z-index:3}
 #game .table .center.direction-reverse .discard .direction-orbit{animation-direction:reverse}
 @keyframes discardOrbitSpin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
-@media(max-width:760px){#game .table .discard .direction-orbit{width:138px;height:138px}#game .table .direction-arrow{font-size:25px;right:7%;top:7%}}
+@media(max-width:760px){#game .table .discard .direction-orbit{width:138px;height:138px}#game .table .direction-arrow{font-size:25px;left:50%;top:0;right:auto;transform:translate(-50%,-50%) rotate(0deg)}}
 
 /* FIX: remove inherited main/content width cap from the full-screen game */
 html,body{min-height:100%;margin:0}
