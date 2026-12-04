@@ -519,6 +519,15 @@ function startGameCore(){saveProfile();let name=getEl('playerName').value.trim()
 let deck=makeDeck();for(let p of players)for(let i=0;i<7;i++)p.hand.push(deck.pop());let first=deck.pop();while(first.color==='wild'){deck.unshift(first);first=deck.pop()}
 gameState={players,deck,discard:[first],current:0,direction:1,activeColor:first.color,round:1,over:false,drawnCard:null,pendingDraw:0};hasDrawn=false;mustCallUno=false;
 getEl('setup').style.display='none';getEl('game').style.display='block';getEl('roundNum').textContent='01';render();setStatus('Your move. Play a matching card.');startTurnClock();}
+function chooseCpuWildColor(hand){
+ const counts={red:0,blue:0,green:0,yellow:0};
+ (hand||[]).forEach(card=>{if(card&&Object.prototype.hasOwnProperty.call(counts,card.color))counts[card.color]++});
+ const max=Math.max(...Object.values(counts));
+ if(max===0)return gameState&&gameState.activeColor&&gameState.activeColor!=='wild'?gameState.activeColor:getCardColors()[0];
+ const tied=Object.keys(counts).filter(color=>counts[color]===max);
+ if(gameState&&tied.includes(gameState.activeColor))return gameState.activeColor;
+ return tied[0];
+}
 function top(){return gameState.discard[gameState.discard.length-1]}
 function canPlay(card){if(gameState?.pendingDraw>0)return card.value==='+2'||card.value==='+4'||card.value==='blast';return card.color==='wild'||card.color===gameState.activeColor||card.value===top().value}
 function render(){if(!gameState)return;let players=getEl('opponents');players.innerHTML='';gameState.players.forEach((p,i)=>{if(p.human)return;let el=document.createElement('div');el.className='player '+(gameState.current===i?'active':'');el.innerHTML=`<div class="avatar">${p.icon}</div><div class="pname">${p.name}</div><div class="count">${p.hand.length} CARDS</div><div class="backs">${Array.from({length:Math.min(p.hand.length,5)},()=>'<i class="back"></i>').join('')}</div>`;players.append(el)});
@@ -548,7 +557,7 @@ if(c.value==='swap'){
  if(p.hand.length<opponent.hand.length){
   draw=2;skip=true;setStatus(opponent.name+' draws 2! Choose the new color.');
   if(pi===0)showColorChoice(color=>{gameState.activeColor=color;advance()});
-  else{gameState.activeColor=getCardColors()[Math.floor(Math.random()*getCardColors().length)];advance()}
+  else{gameState.activeColor=chooseCpuWildColor(p.hand);advance()}
  }else{
   const doSwap=()=>{let temp=p.hand;p.hand=opponent.hand;opponent.hand=temp;setStatus(p.name+' was forced to trade hands with '+opponent.name+'!');skip=true;advance()};
   if(pi===0)showSwapPreview(opponent,doSwap);else doSwap();
@@ -556,7 +565,7 @@ if(c.value==='swap'){
  return;
 }
 if(c.value==='+2')draw=2;if(c.value==='+4')draw=4;if(c.value==='blast'){draw=3;skip=true;}if(c.value==='skip'){skip=true;sound('skip')}if(c.value==='reverse'){gameState.direction*=-1;sound('reverse');if(gameState.players.length===2)skip=true}
-if(c.color==='wild'){showColorChoice(color=>{gameState.activeColor=color;advance()})}else advance();
+if(c.color==='wild'){if(pi===0){showColorChoice(color=>{gameState.activeColor=color;advance()})}else{gameState.activeColor=chooseCpuWildColor(p.hand);setStatus(p.name+' chose '+gameState.activeColor.toUpperCase()+'.');advance()}}else advance();
 }
 function showSwapPreview(opponent,onConfirm){
  const modal=getEl('modal'),overlay=getEl('overlay');
