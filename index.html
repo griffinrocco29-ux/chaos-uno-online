@@ -778,6 +778,7 @@ ensureEconomyUI();updateEconomyPanels();updateDailyShopTimer();window.__chaosSho
    }
  });
  document.querySelectorAll('[data-page-tab]').forEach(tab=>tab.addEventListener('click',()=>{
+   if(tab.dataset.pageTab==='play'){showLanding();if(typeof switchMainTab==='function')switchMainTab('play');return;}
    if(landing) landing.style.display='none';
    if(setup) setup.style.display='none';
    if(room) room.style.display='none';
