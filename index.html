@@ -567,6 +567,14 @@ input:focus,select:focus,textarea:focus{border-color:#ffe17a!important;box-shado
 #game .table .center.direction-reverse .discard .direction-orbit{animation-direction:reverse}
 @keyframes discardOrbitSpin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
 @media(max-width:760px){#game .table .discard .direction-orbit{width:138px;height:138px}#game .table .direction-arrow{font-size:25px;right:7%;top:7%}}
+
+/* FIX: remove inherited main/content width cap from the full-screen game */
+html,body{min-height:100%;margin:0}
+body:has(#game[style*="display: block"]){overflow:hidden}
+#game{position:fixed!important;display:none;left:10px!important;right:10px!important;top:10px!important;bottom:10px!important;width:auto!important;max-width:none!important;min-width:0!important;height:auto!important;max-height:none!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
+#game .table{display:block!important;position:relative!important;width:100%!important;max-width:none!important;min-width:0!important;height:100%!important;max-height:none!important;min-height:0!important;margin:0!important;box-sizing:border-box!important}
+#game .table .center{left:50%!important}
+@media(max-width:760px){#game{left:4px!important;right:4px!important;top:4px!important;bottom:4px!important}}
 </style></head>
 <body>
 <header><div class="logo">UNO <span>CHAOS</span></div><div class="topright"><span class="pill">ARCADE EDITION</span><button class="ghost soundbtn" id="soundToggle">♫ SOUND ON</button><button class="ghost soundbtn" id="newGameTop">↻ NEW GAME</button></div></header>
