@@ -358,10 +358,63 @@ footer{text-align:center;color:#65758e;font-size:10px;margin-top:20px}
 .pack-card-reveal .value{font:900 29px Orbitron;text-shadow:0 2px 7px #000}
 @keyframes packCardFly{55%{opacity:1;transform:translateY(-12px) scale(1.12) rotate(7deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
 @media(max-width:620px){.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.performance{grid-template-columns:1fr 1fr}.room-actions input{max-width:none;flex:1}}
+
+/* ===== BLUE & GOLD ARCADE LANDING MENU ===== */
+:root{--bg:#082d49;--panel:#0c4263;--line:#5bb8d0;--muted:#c0e8ef;--white:#f7fdff}
+body{background:radial-gradient(ellipse at 50% 38%,#19769a 0%,#0b5275 42%,#07304e 100%);color:#f5fcff}
+body:before{opacity:.34;background-image:repeating-linear-gradient(32deg,transparent 0 34px,#8bd8e722 35px 37px,transparent 38px 70px),repeating-linear-gradient(-32deg,transparent 0 34px,#8bd8e718 35px 37px,transparent 38px 70px);background-size:120px 120px;mask-image:radial-gradient(ellipse at center,black,transparent 90%)}
+header,.hero,#profilebar{display:none!important}
+main{max-width:none;min-height:100vh;padding:0 16px 84px;display:flex;flex-direction:column;justify-content:center}
+#landingMenu{width:min(100%,560px);margin:auto;min-height:calc(100vh - 96px);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:24px 16px 62px;text-align:center}
+.landing-brand{position:relative;margin-bottom:28px;display:flex;flex-direction:column;align-items:center;line-height:.82}
+.landing-logo{font:900 clamp(52px,10vw,88px)/.9 Orbitron,Inter,sans-serif;letter-spacing:-5px;color:#ffe16a;-webkit-text-stroke:1px #a76b13;text-shadow:0 3px 0 #a45d0c,0 6px 0 #70420d,0 10px 22px #001b2caa,0 0 24px #ffe88a66}
+.landing-uno{font:900 clamp(28px,5vw,43px)/1 Orbitron,Inter,sans-serif;letter-spacing:3px;color:#fff3a0;text-shadow:0 2px 0 #9b671b,0 5px 14px #001b2caa;margin-top:4px}
+.landing-subtitle{margin-top:13px;padding:7px 24px;border-radius:99px;background:linear-gradient(90deg,#d8f7fa,#fff,#d8f7fa);color:#26718b;font:700 9px Inter;letter-spacing:1.5px;box-shadow:0 3px 12px #001b2c55}
+.landing-card-mark{position:absolute;right:-68px;top:37px;width:55px;height:78px;border:3px solid #f7eaa4;border-radius:8px;background:linear-gradient(145deg,#18253d,#10182a);box-shadow:0 8px 18px #001b2c88;transform:rotate(14deg);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ffe16a}
+.landing-card-mark b{font:900 13px Orbitron;color:#fff}.landing-card-mark span{font-size:23px;color:#ff6078}.landing-card-mark i{font-style:normal;font-size:24px;color:#45d5e7}
+.landing-actions{width:min(100%,270px);display:grid;gap:13px}
+.landing-button{height:48px;border-radius:99px!important;padding:10px 22px!important;background:linear-gradient(180deg,#fff 0%,#e9fbff 100%)!important;color:#287b96!important;border:2px solid #8be0ed!important;font:700 15px Inter!important;letter-spacing:.1px!important;box-shadow:0 5px 0 #0a4969,0 8px 17px #001b2c66,inset 0 1px 0 white!important;transition:transform .16s,box-shadow .16s!important}
+.landing-button:hover{transform:translateY(-3px) scale(1.025)!important;box-shadow:0 8px 0 #0a4969,0 12px 22px #001b2c77!important;filter:brightness(1.04)!important}
+.landing-button:active{transform:translateY(2px)!important;box-shadow:0 2px 0 #0a4969!important}
+.landing-footer{position:absolute;bottom:12px;left:0;right:0;display:flex;align-items:center;justify-content:space-between;color:#d2f7ff;font:700 9px Inter;letter-spacing:1px;text-shadow:0 2px 5px #00253b}
+.landing-player{padding:8px 12px;border-radius:99px;background:#062e4bb0;border:1px solid #8bd8e766}
+#setup,#roomPanel{display:none;max-width:660px;width:min(100%,660px);margin:24px auto;background:linear-gradient(145deg,#0d5271f2,#083652f2);border:1px solid #6bc8db;border-radius:22px;box-shadow:0 22px 80px #001b2c88}
+#setup h2{color:#ffe16a}
+#setup input,#roomPanel input{background:#082d49;border-color:#4a9bb5}
+#setup .sub,.room-note{color:#c1eaf2}
+#setup .setup-choice{background:#0a3a59;border-color:#4a91aa}
+#setup .setup-choice.active{background:#e7fbff;color:#17617b;border-color:#fff}
+#setup .primary,.room-panel .primary{background:linear-gradient(120deg,#f6d45e,#ffed9b);color:#28546a;box-shadow:0 8px 28px #f7d45e38}
+#setup .secondary,.room-panel .secondary{background:#0a3d5b;border-color:#64b8ce}
+#roomPanel{display:none;padding:24px}
+#roomPanel h3{color:#ffe16a}
+.menu-back{display:block;margin:0 auto 12px!important;background:#0b4565!important;border:1px solid #72c9da!important;color:#e7fbff!important}
+.main-tabs{position:fixed;z-index:30;left:50%;bottom:12px;transform:translateX(-50%);width:min(calc(100% - 24px),440px);display:flex;justify-content:center;gap:6px;padding:7px;border-radius:99px;background:#052a43d9;border:1px solid #77cde077;box-shadow:0 8px 28px #001b2c88;backdrop-filter:blur(12px)}
+.main-tab{flex:1;padding:9px 8px;border-radius:99px;background:transparent;color:#b9e8f0;font-size:9px;letter-spacing:.3px}
+.main-tab.active{background:#eafcff;color:#1b6b85;box-shadow:0 2px 8px #001b2c55}
+.page-panel{padding-top:12px}
+#playPage.active{display:block}
+#playPage #game{margin:22px auto 90px;max-width:1100px}
+.table{background:radial-gradient(ellipse at center,#15516b 0,#0b344c 55%,#06263c 100%);border-color:#65b7c9}
+@media(max-width:520px){.landing-card-mark{right:-35px;top:30px;transform:scale(.82) rotate(14deg)}.landing-footer{font-size:7px}.main-tab{font-size:8px;padding:9px 5px}main{padding-left:10px;padding-right:10px}}
+
 </style></head>
 <body>
 <header><div class="logo">UNO <span>CHAOS</span></div><div class="topright"><span class="pill">ARCADE EDITION</span><button class="ghost soundbtn" id="soundToggle">♫ SOUND ON</button><button class="ghost soundbtn" id="newGameTop">↻ NEW GAME</button></div></header>
-<main><section class="hero"><div class="eyebrow">THE TABLE IS YOURS</div><h1>CHAOS MODE</h1><p>One deck. Zero mercy. Make your move.</p></section>
+<main><div id="landingMenu" class="landing-menu">
+  <div class="landing-brand">
+    <div class="landing-logo">CHAOS</div>
+    <div class="landing-uno">UNO</div>
+    <div class="landing-subtitle">POWERED BY PURE CHAOS</div>
+    <div class="landing-card-mark"><span>✦</span><b>UNO</b><i>↻</i></div>
+  </div>
+  <div class="landing-actions">
+    <button type="button" class="landing-button" id="quickGameBtn">QUICK GAME</button>
+    <button type="button" class="landing-button" id="matchmakingBtn">MATCHMAKING</button>
+    <button type="button" class="landing-button" id="singlePlayerBtn">SINGLE PLAYER</button>
+  </div>
+  <div class="landing-footer"><span>✦ &nbsp; BUILD YOUR DECK. BREAK THE RULES.</span><span class="landing-player" id="landingPlayer">PLAYER 1</span></div>
+</div><section class="hero"><div class="eyebrow">THE TABLE IS YOURS</div><h1>CHAOS MODE</h1><p>One deck. Zero mercy. Make your move.</p></section>
 <section class="profilebar" id="profilebar"><div class="profile-avatar" id="profileAvatar"></div><div class="rankmark" id="rankIcon"></div><div class="rankcopy"><strong id="rankName">BRONZE</strong><small id="rankMeta">0 RATING · WIN MATCHES TO CLIMB</small><div class="rankprogress"><i id="rankFill" style="width:0%"></i></div></div><div class="profilestats"><span>RATING <b id="ratingValue">0</b></span><span>PACKS <b id="packValue">0</b></span></div><button class="inventorybtn" id="inventoryBtn">INVENTORY ✦</button></section><nav class="main-tabs" role="tablist" aria-label="Main sections"><button class="main-tab active" type="button" data-page-tab="play">⚡ PLAY</button><button class="main-tab" type="button" data-page-tab="collection" title="Inspect card finishes, equip skins, and open packs.">✦ COLLECTION</button><button class="main-tab" type="button" data-page-tab="shop" title="Daily rotating skins and card packs.">🛒 SHOP</button><button class="main-tab" type="button" data-page-tab="profile" title="Edit your player name and customize your avatar.">◈ PROFILE</button></nav><div class="page-panel active" id="playPage"><section id="setup"><h2>ENTER THE ARENA</h2><p class="sub">Build your table, shuffle the deck, and let the chaos begin.</p>
 <label for="playerName">Your player name</label><input id="playerName" maxlength="16" value="Player 1" placeholder="Enter your name">
 <div class="setup-section-label">CPU OPPONENTS</div><div class="setup-choice-group"><button class="setup-choice" data-setting="opponents" data-value="1">1 RIVAL</button><button class="setup-choice active" data-setting="opponents" data-value="2">2 RIVALS</button><button class="setup-choice" data-setting="opponents" data-value="3">3 RIVALS</button></div><div class="setup-section-label">CPU DIFFICULTY</div><div class="setup-choice-group"><button class="setup-choice" data-setting="difficulty" data-value="chill">CHILL</button><button class="setup-choice active" data-setting="difficulty" data-value="chaos">CHAOS</button></div><div class="setup-section-label">MATCH TYPE</div><div class="setup-choice-group"><button class="setup-choice active" data-setting="mode" data-value="ranked">🏆 RANKED</button><button class="setup-choice" data-setting="mode" data-value="unranked">⚡ UNRANKED</button></div><div class="setupactions"><button class="primary" id="startBtn" type="button">START GAME ⚡</button><button class="secondary" id="howBtn">HOW TO PLAY</button></div>
@@ -677,4 +730,69 @@ getEl('joinRoomBtn')?.addEventListener('click',()=>{
 ensureEconomyUI();updateEconomyPanels();updateDailyShopTimer();window.__chaosShopDay=new Date().toLocaleDateString('en-CA');setInterval(function(){var day=new Date().toLocaleDateString('en-CA');if(window.__chaosShopDay!==day){window.__chaosShopDay=day;updateStore()}updateDailyShopTimer()},1000);
 
 })();
+
+/* Landing-menu navigation */
+(function(){
+ const landing=document.getElementById('landingMenu');
+ const setup=document.getElementById('setup');
+ const room=document.getElementById('roomPanel');
+ const game=document.getElementById('game');
+ const showLanding=()=>{
+   if(landing) landing.style.display='flex';
+   if(setup) setup.style.display='none';
+   if(room) room.style.display='none';
+   if(game) game.style.display='none';
+   const name=document.getElementById('playerName');
+   const tag=document.getElementById('landingPlayer');
+   if(tag) tag.textContent=(name&&name.value.trim()?name.value.trim():'PLAYER 1').toUpperCase();
+ };
+ const showSetup=()=>{
+   if(landing) landing.style.display='none';
+   if(room) room.style.display='none';
+   if(setup) setup.style.display='block';
+   if(game) game.style.display='none';
+ };
+ const showRooms=()=>{
+   if(landing) landing.style.display='none';
+   if(setup) setup.style.display='none';
+   if(room) room.style.display='block';
+   if(game) game.style.display='none';
+ };
+ document.getElementById('quickGameBtn')?.addEventListener('click',()=>{
+   if(setup) setup.style.display='none';
+   if(room) room.style.display='none';
+   if(landing) landing.style.display='none';
+   const mode=document.querySelector('[data-setting="mode"][data-value="unranked"]');
+   if(mode){document.querySelectorAll('[data-setting="mode"]').forEach(b=>b.classList.toggle('active',b===mode));}
+   if(typeof startGame==='function') startGame();
+ });
+ document.getElementById('matchmakingBtn')?.addEventListener('click',showRooms);
+ document.getElementById('singlePlayerBtn')?.addEventListener('click',showSetup);
+ ['setup','roomPanel'].forEach(id=>{
+   const panel=document.getElementById(id);
+   if(panel&&!panel.querySelector('.menu-back')){
+     const back=document.createElement('button');
+     back.type='button';back.className='menu-back';back.textContent='← MAIN MENU';
+     back.addEventListener('click',showLanding);
+     panel.prepend(back);
+   }
+ });
+ document.querySelectorAll('[data-page-tab]').forEach(tab=>tab.addEventListener('click',()=>{
+   if(landing) landing.style.display='none';
+   if(setup) setup.style.display='none';
+   if(room) room.style.display='none';
+   if(game) game.style.display='none';
+   if(typeof switchMainTab==='function') switchMainTab(tab.dataset.pageTab);
+ }));
+ const originalStart=window.startGame;
+ if(typeof originalStart==='function') window.startGame=function(){if(landing)landing.style.display='none';originalStart()};
+ const originalStartCore=window.startGameCore;
+ if(typeof originalStartCore==='function') window.startGameCore=function(){if(landing)landing.style.display='none';originalStartCore()};
+ const newGame=document.getElementById('newGameTop');
+ if(newGame)newGame.addEventListener('click',showLanding);
+ const menu=document.getElementById('menu');
+ if(menu)menu.addEventListener('click',showLanding);
+ showLanding();
+})();
+
 </script></body></html>
