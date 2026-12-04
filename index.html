@@ -449,6 +449,34 @@ input:focus,select:focus,textarea:focus{border-color:#ffe17a!important;box-shado
 .menu-back{background:#0b4565!important;color:#e9faff!important;border-color:#64b8ce!important}
 @media(max-width:600px){#collectionPage{padding:15px;margin:10px 0 90px}.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.main-tabs{bottom:8px}}
 
+/* Gameplay reference layout: final overrides keep the arena composition above legacy rules */
+#game .table{min-height:690px;background:radial-gradient(ellipse at 50% 46%,#287f98 0,#15536c 48%,#092d45 100%);border:2px solid #397c96;border-radius:34px;box-shadow:inset 0 0 100px #001b2b99,0 25px 90px #0006}
+#game .table:after{content:"";position:absolute;inset:12px;border:1px solid #a6eaff24;border-radius:27px;pointer-events:none;background:repeating-radial-gradient(ellipse at center,transparent 0 34px,#b7f2ff08 35px 36px);z-index:0}
+#game .table .tabletop{z-index:7}
+#game .table .opponents{position:absolute;inset:0;z-index:2;pointer-events:none;margin:0;max-width:none;display:block}
+#game .table .player{position:absolute;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:76px}
+#game .table .player.seat-top{top:22px;left:50%;right:auto;transform:translateX(-50%)}
+#game .table .player.seat-left{left:18px;right:auto;top:43%;transform:translateY(-50%)}
+#game .table .player.seat-right{right:18px;left:auto;top:43%;transform:translateY(-50%)}
+#game .table .avatar{width:42px;height:42px;background:linear-gradient(145deg,#d7f5ff,#28637c 52%,#102b45);border:2px solid #a7edff}
+#game .table .player.active .avatar{border-color:#fff;box-shadow:0 0 0 5px #7ceaff33,0 0 25px #5ee7ff}
+#game .table .pname{font-size:10px;font-weight:900;color:#effaff;text-shadow:0 1px 5px #001}
+#game .table .count{font-size:8px;color:#b6e5f1}
+#game .table .backs{display:flex;justify-content:center;margin-top:1px;min-height:35px}
+#game .table .back{width:24px;height:34px;border:1px solid #b9f1ff;background:repeating-linear-gradient(135deg,#0d6685 0 4px,#08364f 4px 8px);margin-left:-13px;transform:rotate(calc((var(--back-index,0) - 2)*5deg));transform-origin:50% 115%}
+#game .table .center{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);margin:0;gap:clamp(25px,5vw,65px);z-index:3}
+#game .table .center:before{content:"";position:absolute;width:230px;height:190px;border:8px solid #9beeff55;border-left-color:#d6fbff;border-bottom-color:#65cde9;border-radius:50%;transform:rotate(-25deg);box-shadow:0 0 25px #8deaff55,inset 0 0 20px #8deaff22;pointer-events:none}
+#game .table .center:after{content:"➜";position:absolute;left:50%;top:-94px;transform:translateX(-50%) rotate(-35deg);font-size:35px;color:#e6fbff;text-shadow:0 0 12px #6deaff;pointer-events:none}
+#game .table .center .pile{position:relative;z-index:2}
+#game .table .pilelabel{color:#c6f2ff}#game .table .pilehint{color:#c0e9f5}
+#game .table .discard .card{box-shadow:0 0 0 4px #c8f6ff99,0 12px 28px #001b2b99,0 0 25px #8deaff88}
+#game .table .drawstack .card{border-color:#d7f8ff;background:repeating-linear-gradient(135deg,#0b6785 0 7px,#063a59 7px 14px)}
+#game .table .statusline{position:absolute;top:65%;left:50%;transform:translateX(-50%);width:min(90%,650px);z-index:4;text-shadow:0 1px 5px #001}
+#game .table .handarea{position:absolute;left:0;right:0;bottom:0;margin:0;padding:0 18px 12px;z-index:6;background:linear-gradient(0deg,#062a42dd 0%,#062a4288 65%,transparent 100%)}
+#game .table .handtop{margin:0 4px 2px}#game .table .handtop h3{color:#dffaff}#game .table .handtop small{color:#b7e8f4}
+#game .table .hand{min-height:180px;padding:30px 34px 8px}
+#game .table .controls{margin-top:0;padding-bottom:2px}
+@media(max-width:620px){#game .table{min-height:670px;padding:13px;border-radius:22px}#game .table .player.seat-left{left:5px;top:40%}#game .table .player.seat-right{right:5px;top:40%}#game .table .avatar{width:34px;height:34px}#game .table .back{width:18px;height:26px;margin-left:-11px}#game .table .center{top:43%;gap:22px}#game .table .center:before{width:185px;height:155px}#game .table .center:after{top:-75px}#game .table .center .card{width:70px;height:104px}#game .table .discard .card{width:78px;height:116px}#game .table .statusline{top:61%;font-size:10px}#game .table .handarea{padding:0 8px 8px}#game .table .hand{min-height:160px;padding:25px 22px 7px}#game .table .controls button{min-width:90px;padding:10px 12px}}
 </style></head>
 <body>
 <header><div class="logo">UNO <span>CHAOS</span></div><div class="topright"><span class="pill">ARCADE EDITION</span><button class="ghost soundbtn" id="soundToggle">♫ SOUND ON</button><button class="ghost soundbtn" id="newGameTop">↻ NEW GAME</button></div></header>
