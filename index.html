@@ -547,6 +547,15 @@ input:focus,select:focus,textarea:focus{border-color:#ffe17a!important;box-shado
 #game .table .discard .card{height:clamp(112px,19vh,150px)}
 #game .table .statusline{top:66%}
 }
+
+/* Reliable rotating direction marker: separate orbit layer, independent of pile layout */
+#game .table .center{overflow:visible}
+#game .table .center:after{content:none!important;animation:none!important}
+#game .table .direction-orbit{position:absolute;left:50%;top:50%;width:clamp(250px,29vw,410px);height:clamp(210px,24vw,340px);transform:translate(-50%,-50%);transform-origin:50% 50%;border-radius:50%;pointer-events:none;z-index:5;animation:unoOrbitSpin 5s linear infinite}
+#game .table .direction-arrow{position:absolute;left:50%;top:-15px;transform:translateX(-50%) rotate(90deg);font-size:clamp(27px,3vw,43px);line-height:1;color:#f2ffff;text-shadow:0 0 9px #fff,0 0 20px #54eaff,0 3px 5px #002;filter:drop-shadow(0 0 7px #7deaff)}
+#game .table .center.direction-reverse .direction-orbit{animation-direction:reverse}
+@keyframes unoOrbitSpin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@media(max-width:760px){#game .table .direction-orbit{width:205px;height:165px}.direction-arrow{top:-12px!important;font-size:26px!important}}
 </style></head>
 <body>
 <header><div class="logo">UNO <span>CHAOS</span></div><div class="topright"><span class="pill">ARCADE EDITION</span><button class="ghost soundbtn" id="soundToggle">♫ SOUND ON</button><button class="ghost soundbtn" id="newGameTop">↻ NEW GAME</button></div></header>
@@ -571,7 +580,7 @@ input:focus,select:focus,textarea:focus{border-color:#ffe17a!important;box-shado
 <section class="room-panel" id="roomPanel"><h3>🌐 PRIVATE ROOM CODE</h3><p class="room-note">Create a code or enter a friend's code. Room-code sharing is currently a local preview; cross-device rooms activate after the Render server is deployed.</p><div class="room-actions"><button class="primary" id="createRoomBtn">CREATE ROOM CODE</button><input id="joinRoomInput" maxlength="6" placeholder="ENTER 6-CHAR CODE"><button class="secondary" id="joinRoomBtn">JOIN</button></div><div id="roomCodeDisplay"></div><div id="roomMessage" class="room-note" aria-live="polite"></div></section>
 <section id="game"><div class="table" id="tableRoot"><div class="tabletop"><div class="turntag">ROUND <b id="roundNum">01</b> / CHAOS</div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end"><div class="timerbox" id="timerBox">⏱ <strong id="turnTimer">20</strong>s</div><div class="roundinfo" id="direction">CLOCKWISE ↻</div></div></div>
 <div class="opponents" id="opponents"></div>
-<div class="center"><div class="pile drawstack"><div class="pilelabel">DRAW PILE</div><button class="pilebtn" id="drawBtn" aria-label="Draw a card"><div class="card"><span class="corner">UNO</span><span class="value">UNO</span><span class="corner bottom">UNO</span></div></button><div class="pilehint" id="deckCount">DRAW</div></div>
+<div class="center"><div class="direction-orbit" aria-hidden="true"><span class="direction-arrow">➤</span></div><div class="pile drawstack"><div class="pilelabel">DRAW PILE</div><button class="pilebtn" id="drawBtn" aria-label="Draw a card"><div class="card"><span class="corner">UNO</span><span class="value">UNO</span><span class="corner bottom">UNO</span></div></button><div class="pilehint" id="deckCount">DRAW</div></div>
 <div class="pile discard"><div class="pilelabel">ACTIVE CARD</div><div id="discardCard"></div><div class="pilehint" id="activeColor">COLOR: RED</div></div></div>
 <div class="statusline" id="status">Your move. Play a matching card.</div>
 <div class="handarea"><div class="handtop"><h3>YOUR HAND <small id="handCount"></small></h3><small id="handHint">Tap a glowing card to play</small></div><div class="hand" id="hand"></div><div class="controls"><button class="uno-btn" id="unoBtn">UNO! <span>⚡</span></button><button class="secondary" id="passBtn" disabled>PASS TURN</button><button class="ghost" id="soundFxBtn">SOUND FX: ON</button></div></div>
